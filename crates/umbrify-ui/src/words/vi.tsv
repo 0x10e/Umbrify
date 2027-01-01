@@ -320,6 +320,7 @@ Blend	Blend
 Organize your playlists	Sắp xếp danh sách phát của bạn
 Jam	Jam
 Listen together from anywhere	Cùng nghe từ bất cứ đâu
+Copy a link that mixes your taste with a friend's	Sao chép liên kết để hòa trộn gu nhạc của bạn với một người bạn
 Liked Songs	Bài hát ưa thích
 Your Episodes	Tập của bạn
 Saved episodes	Tập đã lưu
@@ -1773,6 +1774,7 @@ Doors at {0}	Mở cửa lúc {0}
 Show at {0}	Diễn lúc {0}
 See more events in {0}	Xem thêm sự kiện ở {0}
 Browse more concerts	Duyệt tìm thêm buổi hòa nhạc
+Similar albums	Album tương tự
 Similar events	Sự kiện tương tự
 # All concerts of an artist
 {0} Tour Dates	Lịch lưu diễn của {0}
@@ -1850,7 +1852,7 @@ Flowing	Trôi chảy
 Spotlight	Đèn rọi
 Poster	Áp phích
 Find missing lyrics	Tìm lời còn thiếu
-Ask LRCLIB when Spotify has no lyrics for a song. It receives the title, artist, album and length of that song.	Hỏi LRCLIB khi Spotify không có lời cho một bài hát. Dịch vụ này nhận tên, nghệ sĩ, album và thời lượng của bài hát đó.
+Ask LRCLIB and Genius when Spotify has no lyrics for a song. They receive the title, artist, album and length of that song.	Hỏi LRCLIB / Genius khi Spotify không có lời cho một bài hát. Dịch vụ này nhận tên, nghệ sĩ, album và thời lượng của bài hát đó.
 Liquid Glass	Kính lỏng
 Mirrored	Đối xứng gương
 Deck	Boong tàu
@@ -1909,3 +1911,7 @@ Delete my data too	Xóa cả dữ liệu của tôi
 Your settings, your sign-in, your extensions and your listening numbers. If you leave this off, umbrify finds them again when you install it.	Phần cài đặt, thông tin đăng nhập, tiện ích mở rộng và thống kê nghe nhạc của bạn. Nếu để tắt, umbrify sẽ tìm thấy chúng khi bạn cài lại.
 umbrify is removed	Đã gỡ umbrify
 Your settings and your sign-in are kept for the next time.	Phần cài đặt và thông tin đăng nhập của bạn được giữ lại cho lần sau.
+Time the lines	Canh giờ từng dòng
+Tap or press Space when the bright line begins.	Chạm hoặc nhấn phím cách khi dòng sáng bắt đầu.
+You timed these lines.	Bạn đã canh giờ các dòng này.
+This audiobook has to be bought first. Once you own it, you can listen to it here.	Bạn cần mua sách nói này trước. Khi đã sở hữu, bạn có thể nghe tại đây.

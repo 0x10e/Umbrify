@@ -333,11 +333,12 @@ fn a_book_that_is_not_out_yet_has_a_page_made_of_its_announcement() {
 }
 
 #[test]
-fn leaving_a_playlist_asks_the_server_nothing() {
+fn leaving_a_playlist_is_one_request() {
     let lab = Lab::new();
     lab.names();
-    assert!(lab.change(Change::LeavePlaylist(Uri::playlist("shared"))).is_err());
-    assert!(lab.names().is_empty());
+    assert_eq!(lab.change(Change::LeavePlaylist(Uri::playlist("shared"))), Ok(None));
+    let left = |name: &String| name.starts_with("/playlist-permission/v1/playlist/shared/permission/member/user/");
+    assert_eq!(lab.names().iter().filter(|n| left(n)).count(), 1);
 }
 
 #[test]

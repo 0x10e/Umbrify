@@ -18,6 +18,7 @@ mod outputs;
 pub mod own;
 mod own_mix;
 pub mod plays;
+pub mod preview;
 pub mod queue;
 mod said;
 pub mod service;

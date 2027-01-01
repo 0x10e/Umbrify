@@ -1622,7 +1622,8 @@ async fn operations_show_episode_audiobook_lyrics_credits_and_colors() {
                     "chaptersV2": {
                         "totalCount": 1,
                         "items": [{
-                            "entity": { "data": { "__typename": "Chapter", "uri": "spotify:chapter:ch1", "name": "Chapter 1", "duration": { "totalMilliseconds": 600_000 } } }
+                            "entity": { "data": { "__typename": "Chapter", "uri": "spotify:chapter:ch1", "name": "Chapter 1", "duration": { "totalMilliseconds": 600_000 },
+                                "playability": { "playable": false, "reason": "PAYMENT_REQUIRED" } } }
                         }]
                     }
                 }
@@ -1742,6 +1743,7 @@ async fn operations_show_episode_audiobook_lyrics_credits_and_colors() {
     assert_eq!(book.authors[0].as_ref(), "A. Author");
     assert_eq!(book.narrators[0].as_ref(), "N. Narrator");
     assert!(book.chapters[0].is_chapter);
+    assert!(book.chapters[0].locked && !book.chapters[0].playable, "it has to be bought");
 
     let lyr = client.lyrics(&Uri::track("t1"), "https://i.scdn.co/image/ab67616d0000b273demo").await.unwrap();
     assert_eq!(lyr.sync_type, LyricsSyncType::LineSynced);

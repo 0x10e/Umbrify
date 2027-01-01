@@ -320,6 +320,7 @@ Blend	Blend
 Organize your playlists	整理你的歌单
 Jam	Jam
 Listen together from anywhere	随时随地一起听
+Copy a link that mixes your taste with a friend's	复制链接，把你和朋友的品味混合在一起
 Liked Songs	已点赞的歌曲
 Your Episodes	你的单集
 Saved episodes	已收藏的单集
@@ -1773,6 +1774,7 @@ Doors at {0}	{0} 入场
 Show at {0}	{0} 开演
 See more events in {0}	查看 {0} 的更多活动
 Browse more concerts	浏览更多演唱会
+Similar albums	相似专辑
 Similar events	类似活动
 # All concerts of an artist
 {0} Tour Dates	{0} 巡演日期
@@ -1850,7 +1852,7 @@ Flowing	流动
 Spotlight	聚光灯
 Poster	海报
 Find missing lyrics	查找缺少的歌词
-Ask LRCLIB when Spotify has no lyrics for a song. It receives the title, artist, album and length of that song.	Spotify 没有某首歌的歌词时询问 LRCLIB。它会收到该歌曲的标题、艺人、专辑和时长。
+Ask LRCLIB and Genius when Spotify has no lyrics for a song. They receive the title, artist, album and length of that song.	Spotify 没有某首歌的歌词时询问 LRCLIB / Genius。它会收到该歌曲的标题、艺人、专辑和时长。
 Liquid Glass	液态玻璃
 Mirrored	镜像
 Deck	甲板
@@ -1909,3 +1911,7 @@ Delete my data too	同时删除我的数据
 Your settings, your sign-in, your extensions and your listening numbers. If you leave this off, umbrify finds them again when you install it.	包括设置、登录信息、扩展和收听统计。如果保持关闭，重新安装后 umbrify 会再次找到它们。
 umbrify is removed	umbrify 已移除
 Your settings and your sign-in are kept for the next time.	你的设置和登录信息已为下次保留。
+Time the lines	为歌词打时间
+Tap or press Space when the bright line begins.	亮起的那一行开始时，点按或按空格键。
+You timed these lines.	这些歌词的时间由你标记。
+This audiobook has to be bought first. Once you own it, you can listen to it here.	需要先购买此有声书。购买后即可在此收听。

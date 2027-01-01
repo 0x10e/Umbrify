@@ -241,6 +241,10 @@ impl Screen {
                 Effect::LookForLocalFiles => {
                     events.push(AppEvent::LocalFiles(std::sync::Arc::new(fake::local_files())));
                 }
+                Effect::InviteToBlend => {
+                    self.done.push(Effect::InviteToBlend);
+                    events.push(AppEvent::BlendInvite(Ok("https://open.spotify.com/blend/taste-match/fake".into())));
+                }
                 Effect::InviteCollaborators(playlist) => {
                     self.done.push(Effect::InviteCollaborators(playlist.clone()));
                     let token = match playlist.id() {
@@ -630,6 +634,11 @@ impl Lab {
         self.event(AppEvent::Answer(q, Ok(umbrify_state::Answer::NowPlaying(Box::new(extra)))));
     }
 
+    /// The address of the clip whose sound is wanted now.
+    pub fn app_sound(&self) -> Option<std::sync::Arc<str>> {
+        self.screen.ui.local.clip_sound.wanted.clone()
+    }
+
     pub fn video(&mut self) -> &mut umbrify_ui::panel::Video {
         &mut self.screen.ui.local.video
     }
@@ -837,11 +846,6 @@ impl Lab {
 
     pub fn last_drag(&self) -> Option<&umbrify_model::Uri> {
         self.screen.drag.as_ref()
-    }
-
-    /// From now on as if the request that leaves a playlist were known. The program does not know it yet.
-    pub fn know_leaving(&mut self) {
-        self.screen.ui.app.knows_leaving = true;
     }
 
     /// Another text or picture for an artist who is loaded.

@@ -137,6 +137,9 @@ Evidence: modules `69127`, `52016`; `xpui/xpui-routes-show.css`; running client:
 - **Signifier / Price / Disclaimer**:
   - Displays listening-hours signifier (e.g., `"Included in Premium"`), OR price (only when locked, not capped, and `inAppPurchasesPolicy !== "notAllowed"`: shows `"Free"` description + explanation if both final and list prices are `0`, or formatted price with `line-through` retail list price when `finalPrice.amount < finalListPrice.amount`), plus optional disclaimer card (with unlimited icon if applicable).
 - **Narrators & Description**: Localized `"Narrated by <names>"` plus HTML description clamped to **4 lines** (starts pre-expanded on pre-releases).
+- **A book that has to be bought** (umbrify): the service answers `playable: true` for the book and `playable: false`,
+  `reason: "PAYMENT_REQUIRED"` for each chapter (seen live, 2027-01-01). When that is so for all loaded chapters, the page is
+  locked and says in one sentence that the book has to be bought. A chapter with this reason is never asked for.
 - **Sample Card** (when `sample.isPlayable`): Uses the same `large` (`64×64px` artwork) card layout as Podcast Trailers, labeled `"Sample"`. Plays independently from main chapter playback (active sample playback does not mark the main audiobook Play button as playing). Displays `...` Chapter context menu only when the audiobook is unlocked.
 - **Rating & Topics**: Same locale-formatted rating button (hidden during pre-release) and topic chips as Podcasts.
 - **Chapters List** (hidden during pre-release):

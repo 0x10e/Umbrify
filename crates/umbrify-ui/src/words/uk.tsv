@@ -320,6 +320,7 @@ Blend	Blend
 Organize your playlists	Розкладіть плейлисти по місцях
 Jam	Jam
 Listen together from anywhere	Слухайте разом звідки завгодно
+Copy a link that mixes your taste with a friend's	Скопіюй посилання, яке змішає твій смак зі смаком друга
 Liked Songs	Уподобані пісні
 Your Episodes	Мої епізоди
 Saved episodes	Збережені епізоди
@@ -1773,6 +1774,7 @@ Doors at {0}	Вхід з {0}
 Show at {0}	Початок о {0}
 See more events in {0}	Інші концерти: {0}
 Browse more concerts	Інші концерти
+Similar albums	Схожі альбоми
 Similar events	Схожі концерти
 # All concerts of an artist
 {0} Tour Dates	{0}: дати туру
@@ -1850,7 +1852,7 @@ Flowing	Плавний
 Spotlight	Прожектор
 Poster	Плакат
 Find missing lyrics	Шукати відсутні тексти
-Ask LRCLIB when Spotify has no lyrics for a song. It receives the title, artist, album and length of that song.	Питати LRCLIB, якщо у Spotify немає тексту пісні. Він отримує назву, виконавця, альбом і тривалість цього треку.
+Ask LRCLIB and Genius when Spotify has no lyrics for a song. They receive the title, artist, album and length of that song.	Питати LRCLIB / Genius, якщо у Spotify немає тексту пісні. Він отримує назву, виконавця, альбом і тривалість цього треку.
 Liquid Glass	Рідке скло
 Mirrored	Дзеркальний
 Deck	Палуба
@@ -1909,3 +1911,7 @@ Delete my data too	Видалити й мої дані
 Your settings, your sign-in, your extensions and your listening numbers. If you leave this off, umbrify finds them again when you install it.	Налаштування, вхід в обліковий запис, розширення та статистика прослуховування. Якщо залишити вимкненим, umbrify знову знайде їх після встановлення.
 umbrify is removed	umbrify вилучено
 Your settings and your sign-in are kept for the next time.	Налаштування та вхід в обліковий запис збережено до наступного разу.
+Time the lines	Розставити час рядків
+Tap or press Space when the bright line begins.	Натисніть кнопку або пробіл, коли почнеться яскравий рядок.
+You timed these lines.	Ви самі розставили час цих рядків.
+This audiobook has to be bought first. Once you own it, you can listen to it here.	Цю аудіокнигу спершу потрібно купити. Коли вона стане вашою, її можна буде слухати тут.

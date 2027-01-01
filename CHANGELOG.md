@@ -2,6 +2,25 @@
 
 What umbrify changed in the code that it started from. `NOTICE.md` names that code and its license.
 
+## Unreleased
+
+### Added
+
+- Songs for which neither Spotify nor LRCLIB has lyrics get their words from Genius. *Find missing lyrics* switches both off.
+- *Time the lines* in the lower corner of lyrics without times: tap or press Space when a line begins, and the lyrics follow
+  the song from then on. The times stay on this computer.
+- The short clips of an album, an artist or a playlist have a button for their sound, and the key M. Music that plays is
+  paused for it, and the sound is off again when the music goes on.
+- *Blend* in the *Create* menu copies a link that a friend opens to start a Blend.
+- *Leave playlist* in the menu of a playlist that somebody else shared with you.
+- The page of an album shows similar albums.
+
+### Fixed
+
+- Audiobooks that have to be bought show a lock and say so. Before, their play button did nothing.
+- Jams of people nearby are found again. The service sends their invitation in another form than before.
+- *More by* on the page of an album stays in one row. Before, a last card could stand alone in a second one.
+
 ## 2027-01-01
 
 ### Changed

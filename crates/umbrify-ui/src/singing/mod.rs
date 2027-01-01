@@ -3,6 +3,7 @@
 mod lines;
 pub(crate) mod place;
 pub(crate) mod score;
+mod tap;
 
 use crate::pages::translation;
 use crate::theme;
@@ -87,13 +88,24 @@ pub(crate) fn page(ui: &mut Ui, v: &mut View, host: Host, colors: [Color; 2]) {
             if words.lines.iter().all(|l| score::is_pause(&l.words)) {
                 return say(ui, v, "Instrumental", "lyrics-instrumental", ink);
             }
+            if let Some(timing) = v.app.timing().filter(|_| host == Host::Stage) {
+                return tap::draw(ui, v, timing, words, ink);
+            }
             // The button below stands on the lines, not after them.
             ui.in_rect("lines", area, |ui| lines(ui, v, track, words, host, colors));
             if host == Host::Stage {
                 translation::pill(ui, v, track, words);
+                tap::offer(ui, v, track, words);
             }
         }
         _ => say(ui, v, "Looks like we don't have the lyrics for this song.", "lyrics-unavailable", ink),
+    }
+}
+
+pub(crate) fn provided_by(name: &str) -> String {
+    match name {
+        umbrify_state::timing::PROVIDER => t("You timed these lines.").into(),
+        name => crate::words::put("Lyrics provided by {0}", name),
     }
 }
 

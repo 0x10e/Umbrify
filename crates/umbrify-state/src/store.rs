@@ -135,6 +135,8 @@ pub enum Query {
     Canvas(Uri),
     WatchFeed(Uri, usize),
     Lyrics(Uri),
+    /// Albums that go with this song.
+    SimilarAlbums(Uri),
     Credits(Uri),
     /// Label, ISRC and date of a song. Asked for when somebody opens them, never for a row.
     TrackDetails(Uri),
@@ -294,6 +296,7 @@ pub enum Answer {
     ArtistFacts(Vec<umbrify_model::ArtistFact>),
     WatchFeed(WatchFeedPage),
     Lyrics(Lyrics),
+    SimilarAlbums(Vec<AlbumSummary>),
     Credits(TrackCredits),
     TrackDetails(Box<umbrify_model::TrackMetadata>),
     Shades(Option<HeaderColors>),
@@ -624,6 +627,7 @@ pub struct Store {
     pub artist_facts: Cache<Uri, Vec<umbrify_model::ArtistFact>>,
     pub watch_feeds: Listings<Uri, (), WatchFeedItem>,
     pub lyrics: Cache<Uri, Lyrics>,
+    pub similar_albums: Cache<Uri, Vec<AlbumSummary>>,
     pub credits: Cache<Uri, TrackCredits>,
     pub track_details: Cache<Uri, umbrify_model::TrackMetadata>,
     pub shades: Cache<Text, Option<HeaderColors>>,
@@ -702,6 +706,7 @@ impl Default for Store {
             artist_facts: Cache::new(keep(3600.0, 60.0, 16)),
             watch_feeds: Cache::new(keep(300.0, 15.0, 8)),
             lyrics: Cache::new(keep(600.0, 30.0, 8)),
+            similar_albums: Cache::new(keep(600.0, 30.0, 8)),
             credits: Cache::new(keep(600.0, 30.0, 8)),
             track_details: Cache::new(keep(600.0, 30.0, 8)),
             shades: Cache::new(keep(1800.0, 60.0, 48)),
@@ -723,7 +728,7 @@ macro_rules! each_cache {
         let s = &mut *$store;
         each_cache!(@ s, $c => $do; account home home_sections home_previews browse browse_pages suggestions recent_searches search_all
             search tracks albums artists artist_saved artist_saved_songs discographies shelves playlists mixes recommendations liked collections releases recents authors liked_genres liked_length hidden no_taste library profiles followers following recent_artists profile_actions profile_privacy account_settings
-            public_playlists top_content shows show_episodes audiobooks book_details episodes episode_sections friends audience now_playing canvases shapes artist_facts watch_feeds lyrics credits track_details shades tints destinations);
+            public_playlists top_content shows show_episodes audiobooks book_details episodes episode_sections friends audience now_playing canvases shapes artist_facts watch_feeds lyrics similar_albums credits track_details shades tints destinations);
     }};
     (@ $s:ident, $c:ident => $do:expr; $($name:ident)*) => { $({ let $c = &mut $s.$name; $do; })* };
 }
@@ -807,6 +812,7 @@ impl Store {
             Query::ArtistFacts(u) => self.artist_facts.want(u, now),
             Query::WatchFeed(u, _) => self.watch_feeds.want(u, now),
             Query::Lyrics(u) => self.lyrics.want(u, now),
+            Query::SimilarAlbums(u) => self.similar_albums.want(u, now),
             Query::Credits(u) => self.credits.want(u, now),
             Query::TrackDetails(u) => self.track_details.want(u, now),
             Query::Shades(url) => self.shades.want(url, now),
@@ -1235,6 +1241,7 @@ impl Store {
                 fill_part(&mut self.watch_feeds, u, query, part, now)
             }
             Query::Lyrics(u) => self.lyrics.fill(u, take!(Lyrics), now),
+            Query::SimilarAlbums(u) => self.similar_albums.fill(u, take!(SimilarAlbums), now),
             Query::Credits(u) => self.credits.fill(u, take!(Credits), now),
             Query::TrackDetails(u) => self.track_details.fill(u, take!(TrackDetails).map(|found| *found), now),
             Query::Shades(url) => self.shades.fill(url, take!(Shades), now),

@@ -125,9 +125,13 @@ impl Shelf for Hosted {
     }
 }
 
+pub(crate) fn output_choice(playback: &Playback, exclusive: bool) -> Choice {
+    Choice { id: playback.output.clone(), exclusive }
+}
+
 /// The factor for the samples: 50 dB from one end of the slider to the other. The curve of the official client is
 /// unconfirmed; this one is that of the borrowed player, so that nothing gets louder with this one.
-fn gain(volume: f32) -> f32 {
+pub(crate) fn gain(volume: f32) -> f32 {
     if volume > 0.0 {
         10f32.powf(2.5 * (volume.min(1.0) - 1.0))
     } else {
@@ -366,7 +370,7 @@ impl Deck for OwnDeck {
         self.shelves.iter().for_each(|shelf| shelf.apply(playback));
         self.player.set_sound(sound(playback));
         if let Some(selector) = &self.selector {
-            selector.choose(Choice { id: playback.output.clone(), exclusive: playback.exclusive });
+            selector.choose(output_choice(playback, playback.exclusive));
         }
         if self.full != playback.full_volume {
             self.full = playback.full_volume;

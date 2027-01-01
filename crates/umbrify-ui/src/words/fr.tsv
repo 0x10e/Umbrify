@@ -320,6 +320,7 @@ Blend	Blend
 Organize your playlists	Organisez vos playlists
 Jam	Jam
 Listen together from anywhere	Écoutez ensemble, où que vous soyez
+Copy a link that mixes your taste with a friend's	Copie un lien qui mélange tes goûts avec ceux d’un ami
 Liked Songs	Titres likés
 Your Episodes	Vos épisodes
 Saved episodes	Épisodes enregistrés
@@ -1773,6 +1774,7 @@ Doors at {0}	Ouverture des portes : {0}
 Show at {0}	Début : {0}
 See more events in {0}	Voir plus d’événements à cet endroit : {0}
 Browse more concerts	Parcourir plus de concerts
+Similar albums	Albums similaires
 Similar events	Événements similaires
 # All concerts of an artist
 {0} Tour Dates	Dates de tournée de {0}
@@ -1850,7 +1852,7 @@ Flowing	Fluide
 Spotlight	Projecteur
 Poster	Affiche
 Find missing lyrics	Trouver les paroles manquantes
-Ask LRCLIB when Spotify has no lyrics for a song. It receives the title, artist, album and length of that song.	Demander à LRCLIB quand Spotify n'a pas les paroles d'un titre. Il reçoit le titre, l'artiste, l'album et la durée.
+Ask LRCLIB and Genius when Spotify has no lyrics for a song. They receive the title, artist, album and length of that song.	Demander à LRCLIB / Genius quand Spotify n'a pas les paroles d'un titre. Il reçoit le titre, l'artiste, l'album et la durée.
 Liquid Glass	Verre liquide
 Mirrored	Miroir
 Deck	Pont
@@ -1909,3 +1911,7 @@ Delete my data too	Supprimer aussi mes données
 Your settings, your sign-in, your extensions and your listening numbers. If you leave this off, umbrify finds them again when you install it.	Vos réglages, votre connexion, vos extensions et vos chiffres d’écoute. Si vous laissez cette option désactivée, umbrify les retrouve quand vous l’installez à nouveau.
 umbrify is removed	umbrify est retiré
 Your settings and your sign-in are kept for the next time.	Vos réglages et votre connexion sont conservés pour la prochaine fois.
+Time the lines	Synchroniser les lignes
+Tap or press Space when the bright line begins.	Touche ou appuie sur Espace quand la ligne claire commence.
+You timed these lines.	Tu as synchronisé ces lignes.
+This audiobook has to be bought first. Once you own it, you can listen to it here.	Ce livre audio doit d’abord être acheté. Une fois qu’il est à toi, tu peux l’écouter ici.

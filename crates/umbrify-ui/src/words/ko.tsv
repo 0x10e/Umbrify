@@ -320,6 +320,7 @@ Blend	블렌드
 Organize your playlists	플레이리스트 정리
 Jam	Jam
 Listen together from anywhere	어디서나 함께 들어보세요
+Copy a link that mixes your taste with a friend's	친구와 취향을 섞는 링크 복사하기
 Liked Songs	좋아요 표시한 곡
 Your Episodes	내 에피소드
 Saved episodes	저장한 에피소드
@@ -1773,6 +1774,7 @@ Doors at {0}	입장 {0}
 Show at {0}	공연 시작 {0}
 See more events in {0}	{0}의 이벤트 더 보기
 Browse more concerts	다른 콘서트 둘러보기
+Similar albums	비슷한 앨범
 Similar events	비슷한 이벤트
 # All concerts of an artist
 {0} Tour Dates	{0} 투어 일정
@@ -1850,7 +1852,7 @@ Flowing	흐르듯이
 Spotlight	스포트라이트
 Poster	포스터
 Find missing lyrics	없는 가사 찾기
-Ask LRCLIB when Spotify has no lyrics for a song. It receives the title, artist, album and length of that song.	Spotify에 가사가 없으면 LRCLIB에 묻습니다. 그 곡의 제목, 아티스트, 앨범, 길이가 전달됩니다.
+Ask LRCLIB and Genius when Spotify has no lyrics for a song. They receive the title, artist, album and length of that song.	Spotify에 가사가 없으면 LRCLIB / Genius에 묻습니다. 그 곡의 제목, 아티스트, 앨범, 길이가 전달됩니다.
 Liquid Glass	리퀴드 글라스
 Mirrored	거울
 Deck	데크
@@ -1909,3 +1911,7 @@ Delete my data too	내 데이터도 삭제
 Your settings, your sign-in, your extensions and your listening numbers. If you leave this off, umbrify finds them again when you install it.	설정, 로그인 정보, 확장 프로그램, 청취 통계예요. 꺼 두면 다시 설치할 때 umbrify가 찾아내요.
 umbrify is removed	umbrify를 삭제했어요
 Your settings and your sign-in are kept for the next time.	설정과 로그인 정보는 다음을 위해 남겨 두었어요.
+Time the lines	가사 줄 시간 맞추기
+Tap or press Space when the bright line begins.	밝은 줄이 시작될 때 탭하거나 스페이스바를 누르세요.
+You timed these lines.	직접 시간을 맞춘 가사입니다.
+This audiobook has to be bought first. Once you own it, you can listen to it here.	이 오디오북은 먼저 구매해야 합니다. 구매한 후에는 여기에서 들을 수 있습니다.

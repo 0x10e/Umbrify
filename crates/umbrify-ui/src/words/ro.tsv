@@ -320,6 +320,7 @@ Blend	Blend
 Organize your playlists	Organizează-ți playlisturile
 Jam	Jam
 Listen together from anywhere	Ascultați împreună de oriunde
+Copy a link that mixes your taste with a friend's	Copiază un link care îți îmbină gusturile cu ale unui prieten
 Liked Songs	Melodii apreciate
 Your Episodes	Episoadele tale
 Saved episodes	Episoade salvate
@@ -1773,6 +1774,7 @@ Doors at {0}	Deschiderea porților: {0}
 Show at {0}	Începe la {0}
 See more events in {0}	Vezi mai multe evenimente: {0}
 Browse more concerts	Vezi mai multe concerte
+Similar albums	Albume similare
 Similar events	Evenimente similare
 # All concerts of an artist
 {0} Tour Dates	Datele turneului {0}
@@ -1850,7 +1852,7 @@ Flowing	Curgător
 Spotlight	Reflector
 Poster	Poster
 Find missing lyrics	Găsește versurile care lipsesc
-Ask LRCLIB when Spotify has no lyrics for a song. It receives the title, artist, album and length of that song.	Întreabă LRCLIB când Spotify nu are versurile unei melodii. Primește titlul, artistul, albumul și durata acelei melodii.
+Ask LRCLIB and Genius when Spotify has no lyrics for a song. They receive the title, artist, album and length of that song.	Întreabă LRCLIB / Genius când Spotify nu are versurile unei melodii. Primește titlul, artistul, albumul și durata acelei melodii.
 Liquid Glass	Sticlă lichidă
 Mirrored	Oglindit
 Deck	Punte
@@ -1909,3 +1911,7 @@ Delete my data too	Șterge și datele mele
 Your settings, your sign-in, your extensions and your listening numbers. If you leave this off, umbrify finds them again when you install it.	Setările, conectarea, extensiile și cifrele ascultărilor tale. Dacă lași opțiunea dezactivată, umbrify le găsește din nou când îl instalezi.
 umbrify is removed	umbrify a fost eliminat
 Your settings and your sign-in are kept for the next time.	Setările și conectarea ta sunt păstrate pentru data viitoare.
+Time the lines	Sincronizează rândurile
+Tap or press Space when the bright line begins.	Atinge sau apasă Spațiu când începe rândul luminos.
+You timed these lines.	Tu ai sincronizat aceste rânduri.
+This audiobook has to be bought first. Once you own it, you can listen to it here.	Această carte audio trebuie mai întâi cumpărată. După ce o ai, o poți asculta aici.

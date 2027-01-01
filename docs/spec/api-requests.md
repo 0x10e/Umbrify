@@ -88,6 +88,9 @@ Every persisted query body has `{ "operationName", "variables", "extensions": { 
 | `POST /playlist-permission/v1/playlist/{id}/permission-grant` | No `market`; JSON `{ "permission": { "permissionLevel": "CONTRIBUTOR" }, "ttlMs": 604800000 }`. Answer is protobuf even when `Accept: application/json` is sent: field `1` is the grant token, `2` is grant details (`1.2` level enum, `2` `ttlMs`), `3` is creation timestamp (`1` seconds, `2` nanos) | — | Clicking "Invite collaborators" (`73617`, `95863`, `35737`, `92799`) | Confirmed (30 December 2026) + modules `40074`, `59429`, `92799`, `92704` | `SpotifyClient::create_permission_grant` |
 | `GET /playlist-permission/v1/playlist/{id}/permission/member-limit` | No `market`; JSON `{ "maxMemberLimit", "memberCount" }` | — | How many people may still get the link to a song or an episode that is the listener's own (`40074`, `79863`, `56858`). Not asked when somebody is invited to a playlist (`92799`) | Confirmed (30 December 2026) + modules `40074`, `79863` | - |
 | `GET /playlist-permission/v1/playlist/{id}/permission/base` | No `market`; JSON `{ "revision", "permissionLevel" }` | — | Reading base permission before changing it (`40074`) | Confirmed (30 December 2026) + module `40074` | - |
+| `DELETE /playlist-permission/v1/playlist/{id}/permission/member/user/{username}` | No body | — | "Leave playlist" | Read from the web player, 1 January 2027. The answer is `unconfirmed` | `SpotifyClient::leave_playlist` |
+| `POST /blend-invitation/v1/generate` | No body; JSON `{ "invite" }`, a link | — | "Blend" in the menu "Create" | Modules `41524`, `59429`. Live on 1 January 2027: a link on `open.spotify.com` | `SpotifyClient::blend_invitation` |
+| `similarAlbumsBasedOnThisTrack` (Pathfinder) | `uri` of a song, `limit: 50`, `albumsOnly: true`; `seoRecommendedTrackAlbum.items[].data` | `1d1f93a7...3dfae17` | The page of a song in the web player. umbrify shows them on the page of an album, for its first song | Read from the web player. Live on 1 January 2027: 12 to 50 albums | `SpotifyClient::similar_albums` |
 
 ## Bridge-Backed Features and umbrify's HTTP Equivalents
 
@@ -561,7 +564,7 @@ Modules `80752`, `73617`, `35145`, `85637`. Confirmed live on 30 December 2026 (
 - **Entity Watch Feed (`watchFeedEntity`)**: Pathfinder query (`sha256` `d1a805f815ee0c20281330317d8c00c8fce9026686a86c38bc700ccaefb9ac5c`) with variables `{ watchFeedUri, limit: 25, offset }`. The URI comes from `watchFeedEntrypoint.entrypointUri` on `fetchPlaylist`, `getAlbum`, and `queryArtistOverview`; the button thumbnail comes from `watchFeedEntrypoint.thumbnailImage`.
 - Response `data.getWatchFeedForEntity` holds `items[]` (each `TrackResponseWrapper` -> `Track` with `albumOfTrack`, `artists`, `canvas` `{ url, thumbnail, explicit }`, `contentRating`, `discoveryFeedHashtags`, `previews.audioPreviews`, `sharingInfo`), `pagingInfo.nextOffset`, and `totalCount`.
 - `canvas.explicit` is a word (`NONE`, `EXPLICIT`), not a yes or no.
-- What umbrify does with it is in [watch-feed.md](watch-feed.md). It does not play `previews.audioPreviews`.
+- What umbrify does with it is in [watch-feed.md](watch-feed.md). Its sound is `previews.audioPreviews`.
 - **Home Watch cards (`watchFeedView`)**: not sent, see the next table.
 
 ## Requests umbrify does not make yet
@@ -573,6 +576,5 @@ of them.
 | --- | --- | --- | --- | --- |
 | `watchFeedView` | `ce10864f...79ad743` | `discoveryFeedUri`, `firstItemUri` (first page only), `offset`, `limit: 40`, `previousItems`, `uri` of a fixed section, `country`, `homeEndUserIntegration`, `sp_t`. The value of the last one is a cookie, and there is no recording | `80752` | More watch cards than Home lists (C22), and the feeds behind the tags |
 | Later pages of a playlist without its head | not known | A playlist is asked for in pages with `fetchPlaylist`, and every page brings the head again. No request for the rows alone is in a recording or was found in the modules. umbrify uses `fetchPlaylist` for every page | none | Smaller answers for long playlists |
-| `similarAlbumsBasedOnThisTrack` | `1d1f93a7...3dfae17` | A song. The answer lists albums in `seoRecommendedTrackAlbum.items`; what an item holds is not recorded | `46810` | Similar albums |
 | `concertLocationsByLatLon` | `8a059d07...6c7c96` | `lat`, `lon` | `43618` | "Current location" |
 | `reservedConcertFeed`, `reservedConcertFeedAvailable` | `bcba6678...41d093` | `pageToken` | `32532` | Reserved tickets on `/concerts` |

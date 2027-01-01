@@ -320,6 +320,7 @@ Blend	Blend
 Organize your playlists	Orden je playlists
 Jam	Jam
 Listen together from anywhere	Luister samen, waar je ook bent
+Copy a link that mixes your taste with a friend's	Kopieer een link die jouw smaak mengt met die van een vriend
 Liked Songs	Gelikete nummers
 Your Episodes	Je afleveringen
 Saved episodes	Opgeslagen afleveringen
@@ -1773,6 +1774,7 @@ Doors at {0}	Deuren open om {0}
 Show at {0}	Begint om {0}
 See more events in {0}	Meer evenementen in {0} bekijken
 Browse more concerts	Door meer concerten bladeren
+Similar albums	Vergelijkbare albums
 Similar events	Vergelijkbare evenementen
 # All concerts of an artist
 {0} Tour Dates	Tourdata van {0}
@@ -1850,7 +1852,7 @@ Flowing	Vloeiend
 Spotlight	Spotlight
 Poster	Poster
 Find missing lyrics	Ontbrekende songteksten zoeken
-Ask LRCLIB when Spotify has no lyrics for a song. It receives the title, artist, album and length of that song.	Vraag LRCLIB als Spotify geen songtekst bij een nummer heeft. Het krijgt de titel, artiest, het album en de lengte van dat nummer.
+Ask LRCLIB and Genius when Spotify has no lyrics for a song. They receive the title, artist, album and length of that song.	Vraag LRCLIB / Genius als Spotify geen songtekst bij een nummer heeft. Het krijgt de titel, artiest, het album en de lengte van dat nummer.
 Liquid Glass	Vloeibaar glas
 Mirrored	Gespiegeld
 Deck	Dek
@@ -1909,3 +1911,7 @@ Delete my data too	Ook mijn gegevens verwijderen
 Your settings, your sign-in, your extensions and your listening numbers. If you leave this off, umbrify finds them again when you install it.	Je instellingen, je aanmelding, je extensies en je luistercijfers. Laat je dit uit, dan vindt umbrify ze terug als je het opnieuw installeert.
 umbrify is removed	umbrify is verwijderd
 Your settings and your sign-in are kept for the next time.	Je instellingen en je aanmelding blijven bewaard voor de volgende keer.
+Time the lines	Regels timen
+Tap or press Space when the bright line begins.	Tik of druk op de spatiebalk als de heldere regel begint.
+You timed these lines.	Jij hebt deze regels getimed.
+This audiobook has to be bought first. Once you own it, you can listen to it here.	Dit luisterboek moet je eerst kopen. Als het van jou is, kun je het hier beluisteren.

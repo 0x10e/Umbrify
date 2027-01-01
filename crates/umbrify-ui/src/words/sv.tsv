@@ -320,6 +320,7 @@ Blend	Blend
 Organize your playlists	Ordna dina spellistor
 Jam	Jam
 Listen together from anywhere	Lyssna tillsammans var ni än är
+Copy a link that mixes your taste with a friend's	Kopiera en länk som blandar din smak med en väns
 Liked Songs	Gillade låtar
 Your Episodes	Dina avsnitt
 Saved episodes	Sparade avsnitt
@@ -1773,6 +1774,7 @@ Doors at {0}	Insläpp {0}
 Show at {0}	Börjar {0}
 See more events in {0}	Se fler evenemang i {0}
 Browse more concerts	Bläddra bland fler konserter
+Similar albums	Liknande album
 Similar events	Liknande evenemang
 # All concerts of an artist
 {0} Tour Dates	Turnédatum för {0}
@@ -1850,7 +1852,7 @@ Flowing	Flytande
 Spotlight	Strålkastare
 Poster	Affisch
 Find missing lyrics	Hitta låttexter som saknas
-Ask LRCLIB when Spotify has no lyrics for a song. It receives the title, artist, album and length of that song.	Fråga LRCLIB när Spotify saknar text till en låt. Den får låtens titel, artist, album och längd.
+Ask LRCLIB and Genius when Spotify has no lyrics for a song. They receive the title, artist, album and length of that song.	Fråga LRCLIB / Genius när Spotify saknar text till en låt. Den får låtens titel, artist, album och längd.
 Liquid Glass	Flytande glas
 Mirrored	Spegelvänd
 Deck	Däck
@@ -1909,3 +1911,7 @@ Delete my data too	Radera mina data också
 Your settings, your sign-in, your extensions and your listening numbers. If you leave this off, umbrify finds them again when you install it.	Dina inställningar, din inloggning, dina tillägg och dina lyssningssiffror. Lämnar du det av hittar umbrify dem igen när du installerar det.
 umbrify is removed	umbrify är borttaget
 Your settings and your sign-in are kept for the next time.	Dina inställningar och din inloggning finns kvar till nästa gång.
+Time the lines	Tidsätt raderna
+Tap or press Space when the bright line begins.	Tryck här eller på mellanslag när den ljusa raden börjar.
+You timed these lines.	Du har tidsatt de här raderna.
+This audiobook has to be bought first. Once you own it, you can listen to it here.	Den här ljudboken måste köpas först. När du äger den kan du lyssna på den här.

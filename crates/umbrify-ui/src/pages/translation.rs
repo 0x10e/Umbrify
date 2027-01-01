@@ -72,40 +72,10 @@ pub(crate) fn pill(ui: &mut Ui, v: &mut View, track: &Track, text: &Lyrics) {
     let visible = ui.ctx.input.pointer.is_some_and(|p| area.contains(p))
         || ui.ctx.shows_focus(id)
         || !matches!(phase, Phase::Off | Phase::Ready);
-    let opacity = motion::fade(ui.ctx, id.with("visibility"), visible, motion::LYRIC_TRANSLATE_MS, Curve::EASE_OUT);
-    let layout = v.text(ui, &label, Text::SmallBold);
-    let w = (layout.size.x + 32.).min(area.width() - 32.);
-    let x = if text.is_rtl { area.max.x - 32. - w } else { area.min.x + 32. };
-    let r = rect(x, area.max.y - ui.covered(area) - 64., w, 32.);
-    // A dedicated popup layer keeps a press on this fixed control out of the scrolling lines.
-    let layer = ui.ctx.layer(id, Order::Popup);
-    // It comes and goes with the place below it.
-    let (clip, opacity) = (ui.clip.intersect(area), ui.opacity * opacity);
-    let mut bar = Ui::new(ui.ctx, layer, id, area);
-    (bar.clip, bar.opacity) = (bar.clip.intersect(clip), opacity);
-    bar.focusable(id);
-    let hit = bar.interact(id, r, Sense::Click);
-    if hit.hovered {
-        bar.ctx.cursor = rust_glass::context::Cursor::Pointer;
-    }
     let on = !matches!(phase, Phase::Off | Phase::Failed(_));
-    let colors = if on { *LIGHT } else { *DARK };
-    let alpha = if on {
-        if hit.hovered {
-            0.7
-        } else {
-            0.9
-        }
-    } else if hit.hovered {
-        0.5
-    } else {
-        0.3
-    };
-    bar.painter().fill(r, Corner::Circular(16.), if on { LIGHT.base } else { DARK.press }.alpha(alpha));
-    bar.painter().text_centered(r, &layout, colors.text, 1.);
+    let (clicked, r, mut bar) = switch(ui, v, id, &label, on.then(|| t("Do not translate")), visible, text.is_rtl);
     v.mark(&bar, "lyrics-translate", r);
-    v.tip(&mut bar, &hit, if on { t("Do not translate") } else { &label });
-    if hit.clicked {
+    if clicked {
         v.act(Action::Translation(Intent::Toggle(track.uri.clone())));
     }
     if let Phase::Failed(reason) = phase {
@@ -121,6 +91,51 @@ pub(crate) fn pill(ui: &mut Ui, v: &mut View, track: &Track, text: &Lyrics) {
         }
         v.mark(&bar, "lyrics-translation-error", msg);
     }
+}
+
+/// A switch in a lower corner of the lyrics, on the right or on the left. `on` is what a click on one that is on does.
+pub(crate) fn switch<'a>(
+    ui: &'a mut Ui,
+    v: &mut View,
+    id: Id,
+    label: &str,
+    on: Option<&str>,
+    visible: bool,
+    right: bool,
+) -> (bool, Rect, Ui<'a>) {
+    let area = ui.available();
+    let opacity = motion::fade(ui.ctx, id.with("visibility"), visible, motion::LYRIC_TRANSLATE_MS, Curve::EASE_OUT);
+    let layout = v.text(ui, label, Text::SmallBold);
+    let w = (layout.size.x + 32.).min(area.width() - 32.);
+    let x = if right { area.max.x - 32. - w } else { area.min.x + 32. };
+    let r = rect(x, area.max.y - ui.covered(area) - 64., w, 32.);
+    // A dedicated popup layer keeps a press on this fixed control out of the scrolling lines.
+    let layer = ui.ctx.layer(id, Order::Popup);
+    // It comes and goes with the place below it.
+    let (clip, opacity) = (ui.clip.intersect(area), ui.opacity * opacity);
+    let mut bar = Ui::new(ui.ctx, layer, id, area);
+    (bar.clip, bar.opacity) = (bar.clip.intersect(clip), opacity);
+    bar.focusable(id);
+    let hit = bar.interact(id, r, Sense::Click);
+    if hit.hovered {
+        bar.ctx.cursor = rust_glass::context::Cursor::Pointer;
+    }
+    let colors = if on.is_some() { *LIGHT } else { *DARK };
+    let alpha = if on.is_some() {
+        if hit.hovered {
+            0.7
+        } else {
+            0.9
+        }
+    } else if hit.hovered {
+        0.5
+    } else {
+        0.3
+    };
+    bar.painter().fill(r, Corner::Circular(16.), if on.is_some() { LIGHT.base } else { DARK.press }.alpha(alpha));
+    bar.painter().text_centered(r, &layout, colors.text, 1.);
+    v.tip(&mut bar, &hit, on.unwrap_or(label));
+    (hit.clicked, r, bar)
 }
 
 #[derive(Default)]

@@ -72,7 +72,7 @@ and Redo. It can also import the colors of a Spicetify theme. [How themes work](
   your own in JavaScript. They run in a sandbox and ask before they may do anything. [How extensions work](docs/extensions.md)
 - **Your own player.** Pick its shape and which buttons it shows. The cover turns after the mouse like a card in the hand.
 - **Lyrics** have a place of their own and three styles: flowing lines, one large line in a spotlight, or a poster. For songs
-  without lyrics on Spotify, umbrify looks at LRCLIB. A translation can stand below each line. Where Spotify has none,
+  without lyrics on Spotify, umbrify looks at LRCLIB and Genius, and words without times can be timed by tapping along. A translation can stand below each line. Where Spotify has none,
   umbrify translates on your PC and downloads the language for it first. You can choose an online service instead.
 - **Middle click scrolls** everywhere, as in a browser.
 - **Updates install themselves** while the window is hidden and nothing plays. Every one is signed, and umbrify takes no
@@ -156,8 +156,9 @@ Spotify can change its service at any time. Parts of umbrify can then stop worki
 - **GitHub:** `api.github.com`, `github.com` and `githubusercontent.com`, for new versions, at the start and once an
   hour. GitHub learns nothing about your Spotify account. You can switch this off in the settings.
 
-- **LRCLIB:** `lrclib.net` gets the title, artist, album and length of a song that has no lyrics on Spotify. You can switch
-  this off in the settings under "Find missing lyrics".
+- **LRCLIB and Genius:** `lrclib.net` gets the title, artist, album and length of a song that has no lyrics on Spotify. If it
+  has none either, `genius.com` gets the title and the artist. You can switch both off in the settings under "Find missing
+  lyrics".
 
 **Only if you switch it on**
 

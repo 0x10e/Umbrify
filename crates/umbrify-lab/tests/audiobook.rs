@@ -37,9 +37,11 @@ fn e23_resume_sample_author_and_chapter_actions() {
 
 #[test]
 fn restricted_chapters_do_not_play_or_open_a_menu() {
-    for id in ["locked", "capped"] {
+    for id in ["locked", "capped", "unpaid"] {
         let mut l = book(id);
         l.find(&mark("locked")).unwrap();
+        assert!(l.find(&mark("play")).is_err());
+        assert_eq!(l.find(&mark("book-unpaid")).is_ok(), id == "unpaid");
         l.step(&DoubleClick(mark("chapter-0"))).unwrap();
         l.step(&RightClick(mark("chapter-0"))).unwrap();
         assert!(l.find(&mark("context-menu")).is_err());

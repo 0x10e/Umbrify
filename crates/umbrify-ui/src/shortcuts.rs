@@ -334,6 +334,10 @@ fn run(ctx: &mut rust_glass::Context, v: &mut View, task: Task) {
             v.window.push(WindowRequest::Close);
             return;
         }
+        // While the lines of a song are timed, this key is the one to tap with.
+        Play if v.app.timing().is_some() && (v.local.cinema.lyrics() || v.app.page().route == Route::Lyrics) => {
+            Action::Timing(umbrify_state::timing::Intent::Tap)
+        }
         Play => Action::TogglePlay,
         Like => {
             let Some(item) = &p.playing else { return };

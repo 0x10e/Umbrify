@@ -30,6 +30,7 @@ pub mod settings;
 pub mod sign_in;
 pub mod store;
 pub mod theme;
+pub mod timing;
 pub mod toasts;
 pub mod translation;
 

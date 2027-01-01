@@ -61,6 +61,8 @@ pub struct Host {
     #[cfg(feature = "memory")]
     sample_graphics: bool,
     engine: Option<Engine>,
+    /// The sound of a clip that is being looked at, from the first one on.
+    preview: Option<umbrify_engine::preview::Preview>,
     /// Why it is missing, if it is.
     no_output: bool,
     from_engine: mpsc::Receiver<Event>,
@@ -163,6 +165,7 @@ impl Host {
             #[cfg(feature = "memory")]
             sample_graphics: false,
             engine: None,
+            preview: None,
             no_output: false,
             from_engine,
             to_us,
@@ -320,6 +323,18 @@ impl Host {
         self.carry_out(effects);
     }
 
+    fn hear_the_clip(&mut self) {
+        let wanted = self.ui.local.clip_sound.wanted.as_ref();
+        if self.preview.is_none() && wanted.is_some() {
+            self.preview =
+                self.runtime.as_ref().and_then(|r| umbrify_engine::preview::Preview::new(r.handle().clone()));
+        }
+        if let Some(preview) = &mut self.preview {
+            let playback = umbrify_engine::Options::from(&self.settings).playback;
+            preview.play(wanted, self.ui.app.player.volume.get().unwrap_or(0.5), &playback);
+        }
+    }
+
     /// Asks our own player for the beat, or tells it that nobody would nod to it.
     fn hear_the_beat(&mut self) {
         self.ui.local.beat = self.engine.as_ref().and_then(|e| e.beat(self.ui.nods_to()));
@@ -356,6 +371,7 @@ impl Host {
                     umbrify_log::note!("app", "signed out");
                     self.engine = None;
                     self.canvas.suspend();
+                    self.preview = None;
                     self.mini = false;
                     self.ui.miniplayer_closed();
                     // The next account does not see anything of the old one.
@@ -841,6 +857,7 @@ impl Window for Host {
         let todo = self.canvas.frame(ctx, &mut self.ui, self.runtime.as_ref());
         self.mini_revision += u64::from(todo.acted);
         self.finish(todo, ctx);
+        self.hear_the_clip();
         if let Some(on) = self.ui.local.cinema.take_window_request() {
             ctx.window_command(HostCommand::Fullscreen(on));
         }
@@ -907,6 +924,7 @@ impl Window for Host {
     fn window_dropped(&mut self) {
         self.window = None;
         self.canvas.suspend();
+        self.preview = None;
     }
 
     fn close_requested(&mut self, ctx: &mut Context) -> bool {
@@ -919,6 +937,7 @@ impl Window for Host {
 
     fn sleep(&mut self, _: &mut Context) {
         self.canvas.suspend();
+        self.preview = None;
         self.ui.forget_pictures();
         self.trim = true;
         if let Some(runtime) = &self.runtime {
@@ -934,6 +953,7 @@ impl Window for Host {
 
     fn minimized_update(&mut self) {
         self.canvas.suspend();
+        self.preview = None;
         // The next song may have another tempo, and he should be on its beat when the window comes back.
         self.hear_the_beat();
         let expired = self.ui.app.expire_private_session();
@@ -948,6 +968,7 @@ impl Window for Host {
 
     fn closed(&mut self) {
         self.canvas.suspend();
+        self.preview = None;
         self.native.leave();
         #[cfg(feature = "memory")]
         {

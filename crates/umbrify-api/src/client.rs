@@ -228,6 +228,13 @@ impl SpotifyClient {
         parsers::parse_watch_feed_entity(&v, cursor)
     }
 
+    /// Albums that go with this song. The album of the song itself can be among them.
+    pub async fn similar_albums(&self, track: &Uri) -> Result<Vec<AlbumSummary>, ApiError> {
+        let vars = json!({ "uri": track.as_str(), "limit": 50, "albumsOnly": true });
+        let v = self.graphql(OP_SIMILAR_ALBUMS, vars).await?;
+        Ok(parsers::parse_similar_albums(&v))
+    }
+
     // -----------------------------------------------------------------------
     // Search (all tabs, suggestions, recent)
 

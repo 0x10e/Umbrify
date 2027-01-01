@@ -228,13 +228,14 @@ fn l4_create_uses_the_available_entries() {
         .into_iter()
         .filter_map(|e| e.name.strip_prefix("menu-item: ").map(str::to_owned))
         .collect::<Vec<_>>();
-    assert_eq!(entries, ["Playlist", "Folder", "Jam"]);
+    assert_eq!(entries, ["Playlist", "Blend", "Folder", "Jam"]);
     // Opened with the pointer, no entry is chosen yet.
-    walk(&mut lab, &[key("Down"), key("Down"), key("Enter")]);
+    walk(&mut lab, &[key("Down"), key("Down"), key("Down"), key("Enter")]);
     assert!(lab.effects().iter().any(|e| matches!(e, Effect::Change(Change::CreateFolder { .. }))));
     lab.set_mixed_playlist_creation(true);
     walk(&mut lab, &[click("Create")]);
-    assert_eq!(bounds(&lab, "context-menu")[3], 281.0);
+    // The recording of the official menu has 281 without a Blend, whose explanation takes two lines.
+    assert_eq!(bounds(&lab, "context-menu")[3], 361.0);
     assert!(found(&lab, "menu-item: Mixed Playlist"));
     let badge = bounds(&lab, "menu-badge: Beta");
     assert_eq!([badge[2], badge[3]], [34., 16.]);

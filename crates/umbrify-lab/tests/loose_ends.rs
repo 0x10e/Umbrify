@@ -92,14 +92,9 @@ fn the_library_keeps_its_rows_without_a_network() {
     assert!(l.app().panels.library.filters(None).is_empty());
 }
 
-/// The invitation needs a link from the server, and nobody has seen the request for it.
+/// The menu copies the link at once (`the_create_menu_copies_a_link_to_a_blend`), without the page for it.
 #[test]
-fn nothing_leads_to_a_blend() {
-    let mut l = lab("/");
-    l.step(&Click(name("Create"))).unwrap();
-    assert!(l.find(&name("menu-item: Folder")).is_ok());
-    assert!(l.find(&name("menu-item: Blend")).is_err());
-    press(&mut l, "Escape");
+fn a_blend_has_no_page_of_its_own() {
     // An address from an older version says that there is no such page.
     assert!(matches!(lab("/blend/invitation").app().page().route, umbrify_state::Route::Unknown(_)));
 }

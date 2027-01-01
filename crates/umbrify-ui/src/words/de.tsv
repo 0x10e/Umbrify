@@ -320,6 +320,7 @@ Blend	Blend
 Organize your playlists	Sortiere deine Playlists
 Jam	Jam
 Listen together from anywhere	Zusammen hören, egal wo ihr seid
+Copy a link that mixes your taste with a friend's	Kopiere einen Link, der deinen Geschmack mit dem eines Freundes mischt
 Liked Songs	Lieblingssongs
 Your Episodes	Deine Folgen
 Saved episodes	Gespeicherte Folgen
@@ -1773,6 +1774,7 @@ Doors at {0}	Einlass um {0}
 Show at {0}	Beginn um {0}
 See more events in {0}	Weitere Events in {0} ansehen
 Browse more concerts	Mehr Konzerte durchstöbern
+Similar albums	Ähnliche Alben
 Similar events	Ähnliche Events
 # All concerts of an artist
 {0} Tour Dates	Tourtermine von {0}
@@ -1850,7 +1852,7 @@ Flowing	Fließend
 Spotlight	Scheinwerfer
 Poster	Plakat
 Find missing lyrics	Fehlende Songtexte finden
-Ask LRCLIB when Spotify has no lyrics for a song. It receives the title, artist, album and length of that song.	LRCLIB fragen, wenn Spotify keinen Text zu einem Song hat. Es bekommt Titel, Künstler, Album und Länge dieses Songs.
+Ask LRCLIB and Genius when Spotify has no lyrics for a song. They receive the title, artist, album and length of that song.	LRCLIB / Genius fragen, wenn Spotify keinen Text zu einem Song hat. Es bekommt Titel, Künstler, Album und Länge dieses Songs.
 Liquid Glass	Flüssiges Glas
 Mirrored	Gespiegelt
 Deck	Deck
@@ -1909,3 +1911,7 @@ Delete my data too	Auch meine Daten löschen
 Your settings, your sign-in, your extensions and your listening numbers. If you leave this off, umbrify finds them again when you install it.	Deine Einstellungen, deine Anmeldung, deine Erweiterungen und deine Hörstatistik. Bleibt das aus, findet umbrify sie nach einer neuen Installation wieder.
 umbrify is removed	umbrify ist entfernt
 Your settings and your sign-in are kept for the next time.	Deine Einstellungen und deine Anmeldung bleiben für das nächste Mal erhalten.
+Time the lines	Zeilen timen
+Tap or press Space when the bright line begins.	Tippe oder drücke die Leertaste, wenn die helle Zeile beginnt.
+You timed these lines.	Du hast diese Zeilen getimt.
+This audiobook has to be bought first. Once you own it, you can listen to it here.	Dieses Hörbuch muss zuerst gekauft werden. Sobald es dir gehört, kannst du es hier hören.

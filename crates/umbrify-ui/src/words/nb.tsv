@@ -320,6 +320,7 @@ Blend	Blend
 Organize your playlists	Organiser spillelistene dine
 Jam	Jam
 Listen together from anywhere	Lytt sammen uansett hvor dere er
+Copy a link that mixes your taste with a friend's	Kopier en lenke som blander smaken din med en venns
 Liked Songs	Likte sanger
 Your Episodes	Episodene dine
 Saved episodes	Lagrede episoder
@@ -1773,6 +1774,7 @@ Doors at {0}	Dørene åpner kl. {0}
 Show at {0}	Konsertstart kl. {0}
 See more events in {0}	Se flere arrangementer i {0}
 Browse more concerts	Utforsk flere konserter
+Similar albums	Lignende album
 Similar events	Lignende arrangementer
 # All concerts of an artist
 {0} Tour Dates	Turnédatoer for {0}
@@ -1850,7 +1852,7 @@ Flowing	Flytende
 Spotlight	Søkelys
 Poster	Plakat
 Find missing lyrics	Finn sangtekster som mangler
-Ask LRCLIB when Spotify has no lyrics for a song. It receives the title, artist, album and length of that song.	Spør LRCLIB når Spotify ikke har tekst til en sang. Den får tittel, artist, album og lengde på sangen.
+Ask LRCLIB and Genius when Spotify has no lyrics for a song. They receive the title, artist, album and length of that song.	Spør LRCLIB / Genius når Spotify ikke har tekst til en sang. Den får tittel, artist, album og lengde på sangen.
 Liquid Glass	Flytende glass
 Mirrored	Speilvendt
 Deck	Dekk
@@ -1909,3 +1911,7 @@ Delete my data too	Slett også dataene mine
 Your settings, your sign-in, your extensions and your listening numbers. If you leave this off, umbrify finds them again when you install it.	Innstillingene, påloggingen, utvidelsene og lyttestatistikken din. Lar du dette være av, finner umbrify dem igjen når du installerer det.
 umbrify is removed	umbrify er fjernet
 Your settings and your sign-in are kept for the next time.	Innstillingene og påloggingen din er tatt vare på til neste gang.
+Time the lines	Sett tid på linjene
+Tap or press Space when the bright line begins.	Trykk her eller på mellomrom når den lyse linjen begynner.
+You timed these lines.	Du har satt tid på disse linjene.
+This audiobook has to be bought first. Once you own it, you can listen to it here.	Denne lydboken må kjøpes først. Når du eier den, kan du høre den her.

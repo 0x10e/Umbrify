@@ -154,7 +154,7 @@ Standard playlist item order:
 9. **Download** — *if* `!hasSpotifyAudiobooks` and playlist is download-eligible.
 10. *(Divider before)* **Make private / Make public** — *if* `permissions.canAdministratePermissions`.
 11. **Invite collaborators** — *if* `permissions.canAdministratePermissions && !hasSpotifyAudiobooks` and invite-eligible.
-12. *(Divider before)* **Leave playlist** — *if* `permissions.canCancelMembership` (confirmed present in `fetchPlaylist` under `currentUserCapabilities.canCancelMembership`). Confirming calls Esperanto `PlaylistService.SetMemberPermission` (`UNKNOWN`); no HTTP endpoint is exposed in JS or recorded (`unconfirmed`), so umbrify leaves the entry out, see "Requests that are still missing".
+12. *(Divider before)* **Leave playlist** — *if* `permissions.canCancelMembership` (confirmed present in `fetchPlaylist` under `currentUserCapabilities.canCancelMembership`). Confirming calls Esperanto `PlaylistService.SetMemberPermission` (`UNKNOWN`); the web player sends `DELETE /playlist-permission/v1/playlist/{id}/permission/member/user/{username}` instead, and so does umbrify.
 13. **Exclude from / Include in your taste profile**.
 14. **Move to folder** submenu (rendered whenever playlist is in library).
 15. **Add to other playlist** submenu (disabled when `totalLength === 0`) — *if* `!hasSpotifyAudiobooks`.
@@ -422,10 +422,7 @@ search field. The list fits its rows up to 438 px or half the window.
   under a held button.
 - A folder inside a picker opens in place, with a row that leads back. The official
   client opens another submenu.
-- **Leave playlist** is hidden: the request behind it is only in the native part of the client, and an entry that never
-  does anything helps nobody. Once `App::knows_leaving` is true it is there where the account may leave. The entry, its question and what follows are built and tested against made-up answers
-  (only tests turn the condition on). Whether the server removes a private list from the library by
-  itself is `unconfirmed`, so that is still to be done together with the request.
+- **Leave playlist** is sent as the web player does it, see the entry above. Not yet tried with a real membership.
 - Make private and Remove from profile send the same request. The official client changes the
   base permission of the playlist for the first, see below.
 - **Remove from folders** shows only in menus opened from Your Library. Elsewhere we do not know
@@ -437,7 +434,6 @@ Read from the modules named, none of them seen on the wire (`unconfirmed`), and 
 
 | Row | What the official client does | Modules |
 | --- | --- | --- |
-| Leave playlist | Shows only when the playlist's permissions allow to cancel the membership. Asks in a dialog, whose text depends on whether the playlist is private and may be edited. Removes the own account from the members, takes a private playlist out of the library and goes to `/` | `34493`, `97471`, `37781` |
 | Make private, Make public | Reads the base permission of the playlist and writes it back as `BLOCKED` or `VIEWER` | `37781`, `40074` |
 
 The English locale entries used by these handlers distinguish “Copy link to Album”,

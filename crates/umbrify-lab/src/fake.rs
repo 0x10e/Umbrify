@@ -1374,7 +1374,7 @@ pub(crate) fn answer_with_library(query: &Query, count: usize) -> Answer {
                 .collect();
             Answer::ShowEpisodes(page(items, *at, indices.len()))
         }
-        Query::Show(uri, _) if matches!(uri.id(), "book" | "gaps" | "locked" | "capped" | "coming") => Answer::Show(Box::new(Show {
+        Query::Show(uri, _) if matches!(uri.id(), "book" | "gaps" | "locked" | "capped" | "unpaid" | "coming") => Answer::Show(Box::new(Show {
             uri: Uri::audiobook(uri.id()),
             media_type: "AUDIOBOOK".into(),
             ..Default::default()
@@ -1452,6 +1452,8 @@ pub(crate) fn answer_with_library(query: &Query, count: usize) -> Answer {
                 .map(|i| {
                     let mut chapter = episode(Uri::episode(&id((uri.as_str(), i))), i);
                     chapter.is_chapter = true;
+                    chapter.locked = uri.id() == "unpaid";
+                    chapter.playable &= !chapter.locked;
                     chapter.show_uri = Some(uri.clone());
                     chapter.release_date = None;
                     chapter.is_video = false;
@@ -1590,6 +1592,7 @@ pub(crate) fn answer_with_library(query: &Query, count: usize) -> Answer {
                 sources: vec!["Quiet Valley Records".into()],
             })
         }
+        Query::SimilarAlbums(song) => Answer::SimilarAlbums((0..8).map(|i| album(("like", song.as_str(), i))).collect()),
         Query::Shades(_) => Answer::Shades(None),
         Query::Concerts(ask) => Answer::Concerts(concerts::answer(ask)),
         Query::WatchFeed(uri, at) => {
@@ -1621,6 +1624,8 @@ pub(crate) fn answer_with_library(query: &Query, count: usize) -> Answer {
                             .collect(),
                         canvas_url: Some(format!("https://example.invalid/watch-feed/{i}.mp4").into()),
                         canvas_thumbnail: images(&format!("wf-poster-{i}"), false),
+                        // The third one has no sound.
+                        audio_preview_url: (i != 2).then(|| format!("https://example.invalid/watch-feed/{i}.mp3").into()),
                         explicit: i % 2 == 1,
                         share_url: Some(format!("https://open.spotify.com/track/{}", t.uri.id()).into()),
                         hashtags: vec![

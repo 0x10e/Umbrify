@@ -320,6 +320,7 @@ Blend	ブレンド
 Organize your playlists	プレイリストを整理
 Jam	Jam
 Listen together from anywhere	どこからでも一緒に聴こう
+Copy a link that mixes your taste with a friend's	友だちと好みを混ぜ合わせるリンクをコピー
 Liked Songs	お気に入りの曲
 Your Episodes	マイエピソード
 Saved episodes	保存したエピソード
@@ -1773,6 +1774,7 @@ Doors at {0}	開場 {0}
 Show at {0}	開演 {0}
 See more events in {0}	{0}のイベントをもっと見る
 Browse more concerts	ほかのコンサートを見る
+Similar albums	似ているアルバム
 Similar events	似たイベント
 # All concerts of an artist
 {0} Tour Dates	{0}のツアー日程
@@ -1850,7 +1852,7 @@ Flowing	流れる
 Spotlight	スポットライト
 Poster	ポスター
 Find missing lyrics	ない歌詞を探す
-Ask LRCLIB when Spotify has no lyrics for a song. It receives the title, artist, album and length of that song.	Spotify に歌詞がないとき LRCLIB に問い合わせます。その曲のタイトル、アーティスト、アルバム、長さが送られます。
+Ask LRCLIB and Genius when Spotify has no lyrics for a song. They receive the title, artist, album and length of that song.	Spotify に歌詞がないとき LRCLIB / Genius に問い合わせます。その曲のタイトル、アーティスト、アルバム、長さが送られます。
 Liquid Glass	リキッドグラス
 Mirrored	ミラー
 Deck	デッキ
@@ -1909,3 +1911,7 @@ Delete my data too	自分のデータも削除
 Your settings, your sign-in, your extensions and your listening numbers. If you leave this off, umbrify finds them again when you install it.	設定、ログイン情報、拡張機能、リスニングの記録が対象です。オフのままにすると、次にインストールしたときに umbrify が再び使用します。
 umbrify is removed	umbrify を削除しました
 Your settings and your sign-in are kept for the next time.	設定とログイン情報は次回のために残してあります。
+Time the lines	行のタイミングを合わせる
+Tap or press Space when the bright line begins.	明るい行が始まったらタップするか、スペースキーを押してください。
+You timed these lines.	この歌詞のタイミングはあなたが合わせました。
+This audiobook has to be bought first. Once you own it, you can listen to it here.	このオーディオブックは先に購入が必要です。購入後はここで聴けます。

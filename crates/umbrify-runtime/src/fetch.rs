@@ -232,6 +232,8 @@ pub struct Memory {
     /// Duplicated playlists whose rootlist/mix-state steps have not finished yet.
     pub(crate) pending_duplicates: RwLock<Vec<(DuplicateKey, PendingDuplicate)>>,
     pub(crate) lrclib: crate::lrclib::Lrclib,
+    pub(crate) genius: crate::genius::Genius,
+    pub(crate) own_times: crate::own_times::OwnTimes,
     /// Questions that failed the last time. The next try of each sends every request once, see [`Self::failed_before`].
     pub(crate) failed: Mutex<HashSet<Query>>,
 }
@@ -569,6 +571,9 @@ pub async fn fetch(
             Ok(Answer::Episode(Box::new(episode)))
         }
         Query::Lyrics(uri) => {
+            if let Some(own) = memory.own_times.read(uri) {
+                return Ok(Answer::Lyrics(own));
+            }
             // The colors come from the cover, so the request names it. Without it they are the usual ones.
             let track = client.decorate(std::slice::from_ref(uri)).await.unwrap_or_default().into_iter().next();
             let track = track.as_ref().and_then(|i| i.as_track()).filter(|t| !t.incomplete);
@@ -581,11 +586,20 @@ pub async fn fetch(
             match track.filter(|_| known.is_ok() || missing) {
                 Some(track) => match memory.lrclib.better(track, known.as_ref().ok()).await {
                     Some(found) => Ok(Answer::Lyrics(found)),
-                    None => known.map(Answer::Lyrics),
+                    None if known.as_ref().is_ok_and(|l| !l.lines.is_empty()) => known.map(Answer::Lyrics),
+                    None if !memory.lrclib.missing.load(Relaxed) => known.map(Answer::Lyrics),
+                    None => match memory.genius.words(track).await {
+                        Some(found) => Ok(Answer::Lyrics(found)),
+                        None => {
+                            umbrify_log::note!("lyrics", "nobody has words for a song");
+                            known.map(Answer::Lyrics)
+                        }
+                    },
                 },
                 None => known.map(Answer::Lyrics),
             }
         }
+        Query::SimilarAlbums(uri) => client.similar_albums(uri).await.map(Answer::SimilarAlbums),
         Query::Credits(uri) => client.track_credits(uri).await.map(Answer::Credits),
         Query::TrackDetails(uri) => client.track_metadata(uri).await.map(|found| Answer::TrackDetails(Box::new(found))),
         Query::Shades(url) => {

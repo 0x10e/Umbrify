@@ -96,11 +96,13 @@ async fn desktop_paths_bodies_and_cleanup() {
 fn a_remote_only_batch_retains_its_timestamp() {
     let body = json!({"deviceBroadcastStatuses":[
         {"device_id":"speaker", "timestamp":"10", "broadcast_status":"BROADCAST_ON", "device_name":"Kitchen", "device_type":"SPEAKER","link_token":"speakerJam"},
+        {"device_id":"desk2", "timestamp":"10", "broadcast_status":"BROADCAST_ON", "device_name":"Attic", "device_type":"COMPUTER","link_token":{"token":"atticJam"}},
         {"device_id":"other", "timestamp":"11", "broadcast_status":"BROADCAST_OFF"}
     ]});
     let Some(Push::Broadcast(b)) = push("social-connect/v2/broadcast_status_update", &body, "desk") else { panic!() };
-    assert_eq!((b.timestamp, b.enabled, b.nearby.len()), (11, None, 1));
-    assert!(b.nearby[0].speaker);
+    assert_eq!((b.timestamp, b.enabled, b.nearby.len()), (11, None, 2));
+    assert!(b.nearby[0].speaker && !b.nearby[1].speaker);
+    assert_eq!(b.nearby[1].token.value(), "atticJam");
 }
 
 #[test]

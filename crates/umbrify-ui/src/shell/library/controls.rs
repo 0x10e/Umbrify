@@ -521,6 +521,7 @@ impl Sidebar {
         let entries = [
             ("global-create-playlist", "Playlist", "Create a playlist with songs or episodes", Icon::NewPlaylist),
             ("global-create-mixed-playlist", "Mixed Playlist", "Mix songs with smooth transitions", Icon::Adjust),
+            ("global-create-blend", "Blend", "Copy a link that mixes your taste with a friend's", Icon::Blend),
             ("global-create-folder", "Folder", "Organize your playlists", Icon::Folder),
             ("global-create-jam", "Jam", "Listen together from anywhere", Icon::Jam),
         ];
@@ -528,7 +529,7 @@ impl Sidebar {
         let mixed = v.local.can_create_mixed_playlist;
         let jam = v.app.jam.can_start(v.app.online);
         let entries: Vec<_> =
-            entries.into_iter().enumerate().filter(|(i, _)| (mixed || *i != 1) && (jam || *i != 3)).collect();
+            entries.into_iter().enumerate().filter(|(i, _)| (mixed || *i != 1) && (jam || *i != 4)).collect();
         let count = entries.len();
         // An entry whose explanation takes two lines is higher.
         let subtitles: Vec<_> = entries.iter().map(|e| v.wrapped(ui, t(e.1 .2), Text::Small, 262., 2)).collect();
@@ -567,7 +568,7 @@ impl Sidebar {
         v.mark(ui, "context-menu", area);
         let mut y = area.min.y + 4.;
         for (index, (i, (mark, title, _, glyph))) in entries.into_iter().enumerate() {
-            if i == 2 {
+            if i == 3 {
                 ui.painter().fill(rect(area.min.x + 12., y + 8., 326., 1.), 0., *theme::CREATE_TINT);
                 y += 17.;
             }
@@ -608,7 +609,8 @@ impl Sidebar {
                 v.act(match i {
                     0 => Action::Do(drag::create(folder, Arc::from([]))),
                     1 => Action::Do(Change::CreateMixedPlaylist { name: crate::menus::new_name(v.app), folder }),
-                    2 => {
+                    2 => Action::InviteToBlend,
+                    3 => {
                         Action::Do(Change::CreateFolder { name: t("New Folder").into(), folder, items: Arc::from([]) })
                     }
                     _ => Action::Jam(umbrify_state::jam::Intent::Start(None)),

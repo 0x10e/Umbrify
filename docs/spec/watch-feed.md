@@ -22,22 +22,25 @@ page five clips before the end of the last one.
 | Up, Down | Clip before, next clip | Same, also with the wheel, one clip for each turn |
 | Left | Saves the song | Saves it, and removes it when it is saved already. Nothing happens before it is known which of the two applies |
 | Right | Adds the song to the queue | Same |
-| M | Sound of the preview on and off | Nothing: there is no sound |
+| M | Sound of the preview on and off | Same, also with the button over the others |
 | Escape | `unconfirmed` | Closes the feed |
 | ? | `unconfirmed` | Shows these keys |
 
 The keys belong to the feed only while nothing is typed, no menu and no window is open, and the focus is not in another
 part of the window. A key that is held down saves or queues once. Shift, Ctrl and Alt turn the keys off.
 
-**No sound.** The official client plays `previews.audioPreviews`. umbrify plays the moving picture only (the Canvas of the
-song), so it has no button for the sound. The main player goes on or stays paused, the clip moves either way.
+**Sound.** It is the first of `previews.audioPreviews`, half a minute, and off whenever the feed opens. Turning it on pauses the
+player, and as soon as the player goes on the sound of the clips is off again. It is heard on the chosen output at the volume
+of the player, from a player of its own (`umbrify_engine::preview`), so the queue and its position stay as they are. It is
+played once for each clip. A clip without one is silent. Live on 1 January 2027, 20 of 20 clips of an artist had one. Whether the official client begins with the sound on is
+`unconfirmed`.
 
 **Reduced motion**: the still picture of the clip, and no movement between clips.
 
 ## The viewer of the Watch cards on Home
 
 It shows the cards of the section and nothing else. The official client loads more with `watchFeedView`, whose variables
-hold the value of a cookie. There is no recording of it, so umbrify does not send it. Keys, wheel and sound are as above.
+hold the value of a cookie. There is no recording of it, so umbrify does not send it. Keys and wheel are as above. It has no sound: the cards come without one.
 
 ## How it opens
 

@@ -320,6 +320,7 @@ Blend	Blend
 Organize your playlists	Organiza tus playlists
 Jam	Jam
 Listen together from anywhere	Escuchar en grupo desde cualquier lugar
+Copy a link that mixes your taste with a friend's	Copia un enlace que mezcla tus gustos con los de un amigo
 Liked Songs	Canciones que te gustan
 Your Episodes	Tus episodios
 Saved episodes	Episodios guardados
@@ -1773,6 +1774,7 @@ Doors at {0}	Apertura de puertas: {0}
 Show at {0}	Inicio: {0}
 See more events in {0}	Ver más eventos en {0}
 Browse more concerts	Explorar más conciertos
+Similar albums	Álbumes similares
 Similar events	Eventos similares
 # All concerts of an artist
 {0} Tour Dates	Fechas de la gira de {0}
@@ -1850,7 +1852,7 @@ Flowing	Fluido
 Spotlight	Foco
 Poster	Póster
 Find missing lyrics	Buscar letras que faltan
-Ask LRCLIB when Spotify has no lyrics for a song. It receives the title, artist, album and length of that song.	Pregunta a LRCLIB cuando Spotify no tiene la letra de una canción. Recibe el título, el artista, el álbum y la duración de esa canción.
+Ask LRCLIB and Genius when Spotify has no lyrics for a song. They receive the title, artist, album and length of that song.	Pregunta a LRCLIB / Genius cuando Spotify no tiene la letra de una canción. Recibe el título, el artista, el álbum y la duración de esa canción.
 Liquid Glass	Cristal líquido
 Mirrored	Espejo
 Deck	Cubierta
@@ -1909,3 +1911,7 @@ Delete my data too	Eliminar también mis datos
 Your settings, your sign-in, your extensions and your listening numbers. If you leave this off, umbrify finds them again when you install it.	Tus ajustes, tu inicio de sesión, tus extensiones y tus cifras de escucha. Si lo dejas desactivado, umbrify los vuelve a encontrar cuando lo instales.
 umbrify is removed	umbrify se ha quitado
 Your settings and your sign-in are kept for the next time.	Tus ajustes y tu inicio de sesión se guardan para la próxima vez.
+Time the lines	Sincronizar las líneas
+Tap or press Space when the bright line begins.	Toca o pulsa Espacio cuando empiece la línea iluminada.
+You timed these lines.	Tú sincronizaste estas líneas.
+This audiobook has to be bought first. Once you own it, you can listen to it here.	Primero hay que comprar este audiolibro. Cuando sea tuyo, podrás escucharlo aquí.

@@ -400,6 +400,9 @@ pub struct WatchFeedItem {
     pub canvas_url: Option<Arc<str>>,
     #[serde(default)]
     pub canvas_thumbnail: ImageSet,
+    /// Half a minute of the song (`previews.audioPreviews`).
+    #[serde(default)]
+    pub audio_preview_url: Option<Arc<str>>,
     #[serde(default)]
     pub explicit: bool,
     #[serde(default)]
