@@ -1850,7 +1850,7 @@ Flowing	Mengalir
 Spotlight	Lampu sorot
 Poster	Poster
 Find missing lyrics	Cari lirik yang tidak ada
-Ask LRCLIB when Spotify has no lyrics for a song. It receives the title, artist, album and length of that song.	Tanya LRCLIB saat Spotify tidak punya lirik sebuah lagu. LRCLIB menerima judul, artis, album, dan durasi lagu itu.
+Ask LRCLIB and Genius when Spotify has no lyrics for a song. They receive the title, artist, album and length of that song.	Tanya LRCLIB / Genius saat Spotify tidak punya lirik sebuah lagu. LRCLIB menerima judul, artis, album, dan durasi lagu itu.
 Liquid Glass	Kaca Cair
 Mirrored	Cermin
 Deck	Dek
@@ -1909,3 +1909,6 @@ Delete my data too	Hapus juga dataku
 Your settings, your sign-in, your extensions and your listening numbers. If you leave this off, umbrify finds them again when you install it.	Setelan, info masuk, ekstensi, dan statistik mendengarkanmu. Jika dibiarkan nonaktif, umbrify akan menemukannya lagi saat kamu menginstalnya.
 umbrify is removed	umbrify sudah dihapus
 Your settings and your sign-in are kept for the next time.	Setelan dan info masukmu disimpan untuk lain kali.
+Time the lines	Atur waktu baris
+Tap or press Space when the bright line begins.	Ketuk atau tekan Spasi saat baris yang terang dimulai.
+You timed these lines.	Kamu yang mengatur waktu baris ini.

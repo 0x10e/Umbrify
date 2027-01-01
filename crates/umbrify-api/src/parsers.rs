@@ -2174,7 +2174,7 @@ pub fn strip_html_tags(input: &str) -> String {
 }
 
 /// The characters that stand behind `&amp;`, `&#39;` and `&#x1d59b;`. What is not known stays as it is written.
-pub(crate) fn entities(input: &str) -> String {
+pub fn entities(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let mut rest = input;
     while let Some(at) = rest.find('&') {

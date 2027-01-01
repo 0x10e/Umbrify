@@ -6,7 +6,7 @@ use crate::pages::lyrics::sought;
 use crate::theme::{self, Text};
 use crate::view::View;
 use crate::widgets::{Entry, Heights, Open};
-use crate::words::{put, t};
+use crate::words::t;
 use crate::Icon;
 use rust_glass::context::Cursor;
 use rust_glass::paint::{Lit, Sung};
@@ -492,7 +492,7 @@ pub(super) fn draw(
         if let Some(name) = source {
             let a = rect(area.min.x, start + state.sizes.top(count, stride) + size * 0.4, area.width(), SOURCE);
             if a.intersects(&view) {
-                let words = v.fit(ui, &put("Lyrics provided by {0}", name), Text::Small, a.width());
+                let words = v.fit(ui, &crate::singing::provided_by(name), Text::Small, a.width());
                 let x = if rtl { a.max.x - words.size.x } else { a.min.x };
                 ui.painter().text(vec2(x, a.min.y), &words, color.alpha(0.6));
                 v.mark(ui, "lyrics-provider", a);

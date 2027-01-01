@@ -210,7 +210,7 @@ pub const SECTIONS:&[Section]=&[
         ("umbrify.extensions","Extensions","Skip rules, keyboard shortcuts, the time left in the queue and more",Extensions),
         ("umbrify.lyrics-classic","Classic lyrics","Show lyrics the way the official client does",Toggle(ClassicLyrics)),
         ("umbrify.lyrics-style","Lyrics style","How the lines are shown. A right click on a line changes it too.",LyricStyle),
-        ("umbrify.lyrics-missing","Find missing lyrics","Ask LRCLIB when Spotify has no lyrics for a song. It receives the title, artist, album and length of that song.",Toggle(MissingLyrics)),
+        ("umbrify.lyrics-missing","Find missing lyrics","Ask LRCLIB and Genius when Spotify has no lyrics for a song. They receive the title, artist, album and length of that song.",Toggle(MissingLyrics)),
         ("umbrify.loudness-line","Progress line shows how loud the song is","Loud parts are thicker, in themes that have it, such as umbrify",Toggle(LoudnessLine)),
         ("umbrify.dancing","Large Umbra in the player","He nods to the music beside the song, in themes that have him, such as umbrify. The small one in lists stays.",Toggle(Dancing)),
         ("umbrify.lyrics-words","Word by word","Ask LRCLIB for lyrics with word times. It receives the title, artist, album and length of your songs.",Toggle(WordByWord)),

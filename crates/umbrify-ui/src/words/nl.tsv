@@ -1850,7 +1850,7 @@ Flowing	Vloeiend
 Spotlight	Spotlight
 Poster	Poster
 Find missing lyrics	Ontbrekende songteksten zoeken
-Ask LRCLIB when Spotify has no lyrics for a song. It receives the title, artist, album and length of that song.	Vraag LRCLIB als Spotify geen songtekst bij een nummer heeft. Het krijgt de titel, artiest, het album en de lengte van dat nummer.
+Ask LRCLIB and Genius when Spotify has no lyrics for a song. They receive the title, artist, album and length of that song.	Vraag LRCLIB / Genius als Spotify geen songtekst bij een nummer heeft. Het krijgt de titel, artiest, het album en de lengte van dat nummer.
 Liquid Glass	Vloeibaar glas
 Mirrored	Gespiegeld
 Deck	Dek
@@ -1909,3 +1909,6 @@ Delete my data too	Ook mijn gegevens verwijderen
 Your settings, your sign-in, your extensions and your listening numbers. If you leave this off, umbrify finds them again when you install it.	Je instellingen, je aanmelding, je extensies en je luistercijfers. Laat je dit uit, dan vindt umbrify ze terug als je het opnieuw installeert.
 umbrify is removed	umbrify is verwijderd
 Your settings and your sign-in are kept for the next time.	Je instellingen en je aanmelding blijven bewaard voor de volgende keer.
+Time the lines	Regels timen
+Tap or press Space when the bright line begins.	Tik of druk op de spatiebalk als de heldere regel begint.
+You timed these lines.	Jij hebt deze regels getimed.

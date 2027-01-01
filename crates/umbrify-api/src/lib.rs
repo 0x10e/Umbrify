@@ -37,6 +37,7 @@ pub use error::{ApiError, DeviceAuthFailure, SecretString};
 pub use files::{AudioFile, AudioFormat, FileAddresses, Loudness, Offer, Restriction};
 pub use loading::{AccessTokens, Servers, SongRequests};
 pub use operations::{OperationKind, PersistedOperation};
+pub use parsers::entities;
 pub use playback::ContextSongs;
 pub use session::{
     complete_device_login, default_data_dir, poll_device_authorization, start_device_login, DeviceAuthorization,

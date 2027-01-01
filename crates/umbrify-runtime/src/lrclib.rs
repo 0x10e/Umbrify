@@ -162,8 +162,13 @@ impl Lrclib {
     }
 }
 
+/// Letters that only look special, like those of mathematics, as the usual ones.
+pub(crate) fn usual_letters(name: &str) -> String {
+    icu_normalizer::ComposingNormalizerBorrowed::new_nfkc().normalize(name).into_owned()
+}
+
 /// Letters and digits only, in small letters without the marks that people leave out.
-fn simple(name: &str) -> String {
+pub(crate) fn simple(name: &str) -> String {
     let plain = |c: char| match c {
         'ı' | 'î' | 'í' | 'ì' | 'ï' => 'i',
         'ş' | 'ś' | 'š' => 's',
@@ -179,14 +184,18 @@ fn simple(name: &str) -> String {
         'ý' => 'y',
         other => other,
     };
-    name.chars().flat_map(char::to_lowercase).filter(|c| c.is_alphanumeric()).map(plain).collect()
+    usual_letters(name).chars().flat_map(char::to_lowercase).filter(|c| c.is_alphanumeric()).map(plain).collect()
 }
 
 /// A search also finds other songs with some of the words.
 fn same_song(record: &Record, track: &Track) -> bool {
-    let title = |name: &str| simple(plain_title(name));
-    let by = simple(&record.artist_name);
-    title(&record.track_name) == title(&track.name)
+    same_names(&record.track_name, &record.artist_name, track)
+}
+
+pub(crate) fn same_names(title: &str, artist: &str, track: &Track) -> bool {
+    let plain = |name: &str| simple(plain_title(name));
+    let by = simple(artist);
+    plain(title) == plain(&track.name)
         && track
             .artists
             .iter()
@@ -195,7 +204,7 @@ fn same_song(record: &Record, track: &Track) -> bool {
 }
 
 /// The title without what it says about the recording.
-fn plain_title(title: &str) -> &str {
+pub(crate) fn plain_title(title: &str) -> &str {
     let end = [" - ", " (", " ["].iter().filter_map(|sign| title.find(sign)).min().unwrap_or(title.len());
     title[..end].trim()
 }
@@ -263,7 +272,7 @@ fn sung(words: &str) -> bool {
 }
 
 /// `[01:02.34] words`. A line can have several times.
-fn read_lrc(text: &str) -> Vec<LyricLine> {
+pub(crate) fn read_lrc(text: &str) -> Vec<LyricLine> {
     fn time(stamp: &str) -> Option<u64> {
         let (minutes, seconds) = stamp.split_once(':')?;
         let seconds: f64 = seconds.parse().ok().filter(|s: &f64| (0. ..60.).contains(s))?;

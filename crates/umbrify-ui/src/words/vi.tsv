@@ -1850,7 +1850,7 @@ Flowing	Trôi chảy
 Spotlight	Đèn rọi
 Poster	Áp phích
 Find missing lyrics	Tìm lời còn thiếu
-Ask LRCLIB when Spotify has no lyrics for a song. It receives the title, artist, album and length of that song.	Hỏi LRCLIB khi Spotify không có lời cho một bài hát. Dịch vụ này nhận tên, nghệ sĩ, album và thời lượng của bài hát đó.
+Ask LRCLIB and Genius when Spotify has no lyrics for a song. They receive the title, artist, album and length of that song.	Hỏi LRCLIB / Genius khi Spotify không có lời cho một bài hát. Dịch vụ này nhận tên, nghệ sĩ, album và thời lượng của bài hát đó.
 Liquid Glass	Kính lỏng
 Mirrored	Đối xứng gương
 Deck	Boong tàu
@@ -1909,3 +1909,6 @@ Delete my data too	Xóa cả dữ liệu của tôi
 Your settings, your sign-in, your extensions and your listening numbers. If you leave this off, umbrify finds them again when you install it.	Phần cài đặt, thông tin đăng nhập, tiện ích mở rộng và thống kê nghe nhạc của bạn. Nếu để tắt, umbrify sẽ tìm thấy chúng khi bạn cài lại.
 umbrify is removed	Đã gỡ umbrify
 Your settings and your sign-in are kept for the next time.	Phần cài đặt và thông tin đăng nhập của bạn được giữ lại cho lần sau.
+Time the lines	Canh giờ từng dòng
+Tap or press Space when the bright line begins.	Chạm hoặc nhấn phím cách khi dòng sáng bắt đầu.
+You timed these lines.	Bạn đã canh giờ các dòng này.

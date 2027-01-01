@@ -1850,7 +1850,7 @@ Flowing	流動
 Spotlight	聚光燈
 Poster	海報
 Find missing lyrics	尋找缺少的歌詞
-Ask LRCLIB when Spotify has no lyrics for a song. It receives the title, artist, album and length of that song.	Spotify 沒有某首歌的歌詞時詢問 LRCLIB。它會收到該歌曲的標題、藝人、專輯和長度。
+Ask LRCLIB and Genius when Spotify has no lyrics for a song. They receive the title, artist, album and length of that song.	Spotify 沒有某首歌的歌詞時詢問 LRCLIB / Genius。它會收到該歌曲的標題、藝人、專輯和長度。
 Liquid Glass	液態玻璃
 Mirrored	鏡像
 Deck	甲板
@@ -1909,3 +1909,6 @@ Delete my data too	一併刪除我的資料
 Your settings, your sign-in, your extensions and your listening numbers. If you leave this off, umbrify finds them again when you install it.	包括設定、登入資訊、擴充功能和收聽統計。如果保持關閉，重新安裝後 umbrify 會再次找到它們。
 umbrify is removed	umbrify 已移除
 Your settings and your sign-in are kept for the next time.	你的設定和登入資訊已為下次保留。
+Time the lines	為歌詞標記時間
+Tap or press Space when the bright line begins.	亮起的那一行開始時，點按或按空白鍵。
+You timed these lines.	這些歌詞的時間由你標記。

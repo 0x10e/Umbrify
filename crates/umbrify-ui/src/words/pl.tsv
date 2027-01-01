@@ -1850,7 +1850,7 @@ Flowing	Płynący
 Spotlight	Reflektor
 Poster	Plakat
 Find missing lyrics	Szukaj brakujących tekstów
-Ask LRCLIB when Spotify has no lyrics for a song. It receives the title, artist, album and length of that song.	Pytaj LRCLIB, gdy Spotify nie ma tekstu utworu. Dostaje tytuł, wykonawcę, album i długość tego utworu.
+Ask LRCLIB and Genius when Spotify has no lyrics for a song. They receive the title, artist, album and length of that song.	Pytaj LRCLIB / Genius, gdy Spotify nie ma tekstu utworu. Dostaje tytuł, wykonawcę, album i długość tego utworu.
 Liquid Glass	Płynne szkło
 Mirrored	Lustrzany
 Deck	Pokład
@@ -1909,3 +1909,6 @@ Delete my data too	Usuń też moje dane
 Your settings, your sign-in, your extensions and your listening numbers. If you leave this off, umbrify finds them again when you install it.	Ustawienia, logowanie, rozszerzenia i statystyki słuchania. Jeśli zostawisz to wyłączone, umbrify znajdzie je po ponownej instalacji.
 umbrify is removed	Usunięto umbrify
 Your settings and your sign-in are kept for the next time.	Ustawienia i logowanie zostały zachowane na następny raz.
+Time the lines	Zsynchronizuj wiersze
+Tap or press Space when the bright line begins.	Stuknij lub naciśnij spację, gdy zacznie się jasny wiersz.
+You timed these lines.	Te wiersze zsynchronizowano przez Ciebie.

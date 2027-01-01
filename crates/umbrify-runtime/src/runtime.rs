@@ -428,6 +428,23 @@ enum Write {
     Jam(u64, umbrify_model::jam::Request),
 }
 
+/// For the log.
+fn jam_request(request: &umbrify_model::jam::Request) -> &'static str {
+    use umbrify_model::jam::Request::*;
+    match request {
+        Status(_) => "asking for a Jam",
+        Start(_) => "starting a Jam",
+        Inspect(_) => "looking at an invitation",
+        Join { .. } => "joining a Jam",
+        End(_) => "ending a Jam",
+        Leave(_) => "leaving a Jam",
+        Remove { .. } => "removing somebody from a Jam",
+        QueueOnly(_) => "changing who may control a Jam",
+        Volume(_) => "changing who may set the volume of a Jam",
+        Broadcast { .. } => "showing a Jam to people nearby",
+    }
+}
+
 struct Pending {
     event: Event,
     waiters: usize,
@@ -855,9 +872,16 @@ impl Dispatcher {
     }
     fn send_jam(&mut self, id: u64, request: umbrify_model::jam::Request) -> Id {
         let shared = self.shared.clone();
-        let task = self
-            .tasks
-            .spawn(async move { Event::Jam(id, shared.client.jam(&request).await.map_err(|e| failure_from_api(&e))) });
+        let task = self.tasks.spawn(async move {
+            let answer = shared.client.jam(&request).await;
+            // Only what was asked for and how it ended, not who is in it.
+            let asked = jam_request(&request);
+            match &answer {
+                Ok(_) => umbrify_log::note!("jam", "{asked} is done"),
+                Err(e) => umbrify_log::note!("jam", "{asked} failed: {e}"),
+            }
+            Event::Jam(id, answer.map_err(|e| failure_from_api(&e)))
+        });
         self.pending.insert(task.id(), Pending { event: Event::Jam(id, Err(Failure::Other)), waiters: 1 });
         task.id()
     }
@@ -1031,6 +1055,7 @@ impl Runtime {
         let numbers = crate::numbers::NumbersFile::new(config.settings_path.with_file_name("listening.json"));
         let kt_path = crate::key_tempo::key_tempo_path_beside(&config.settings_path);
         let handle = tokio.handle().clone();
+        let own_times = crate::own_times::OwnTimes(Some(config.settings_path.with_file_name("lyrics")));
         let settings = SettingsStore::open(config.settings_path, handle, config.settings_debounce, config.language);
         let key_tempo =
             crate::key_tempo::KeyTempoFileStore::open(kt_path, tokio.handle().clone(), config.settings_debounce);
@@ -1124,6 +1149,7 @@ impl Runtime {
 
         let memory = fetch::Memory {
             local: Arc::new(LocalFiles::new(settings.local_folders()).listening(config.heard_dir)),
+            own_times,
             ..Default::default()
         };
         memory.lrclib.on.store(known.lyrics_words, Ordering::Relaxed);
@@ -1250,6 +1276,7 @@ impl Runtime {
                 };
                 self.local_watch.get_or_init(start);
             }
+            Effect::KeepTimes(song, lines) => self.shared.memory.own_times.keep(&song, &lines),
             Effect::LibraryNews => self.shared.memory.liked.news(),
             Effect::Fetch(query) => {
                 let _ = self.commands.send(Command::Fetch(query));

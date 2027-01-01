@@ -2,6 +2,14 @@
 
 What umbrify changed in the code that it started from. `NOTICE.md` names that code and its license.
 
+## Unreleased
+
+### Added
+
+- Songs for which neither Spotify nor LRCLIB has lyrics get their words from Genius. *Find missing lyrics* switches both off.
+- *Time the lines* in the lower corner of lyrics without times: tap or press Space when a line begins, and the lyrics follow
+  the song from then on. The times stay on this computer.
+
 ## 2027-01-01
 
 ### Changed

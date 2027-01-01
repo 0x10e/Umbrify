@@ -327,6 +327,7 @@ pub enum Dialog {
 pub enum Action {
     Translation(crate::translation::Intent),
     KeyTempo(crate::key_tempo::Intent),
+    Timing(crate::timing::Intent),
     BuiltIn(crate::builtin::Intent),
     Jam(crate::jam::Intent),
     Go(Location),
@@ -522,6 +523,8 @@ pub enum Effect {
     SavePanels,
     SaveSettings,
     SaveKeyTempo,
+    /// What the user timed in the lyrics of a song: when each line begins. None means that nothing is kept any more.
+    KeepTimes(Uri, Arc<[(u64, Arc<str>)]>),
     SaveNumbers {
         /// Nothing older may be left on the disk either.
         forget: bool,
@@ -576,6 +579,7 @@ pub struct App {
     pub device_controls: crate::DeviceControls,
     pub store: Store,
     pub translation: crate::translation::Translation,
+    pub(crate) timing: Option<crate::timing::Timing>,
     pub key_tempo: umbrify_model::key_tempo::KeyTempoStore,
     pub music: crate::music::Settings,
     pub updates: crate::feeds::Inbox,
@@ -672,6 +676,7 @@ impl App {
             device_controls: Default::default(),
             store: Store::default(),
             translation: Default::default(),
+            timing: None,
             key_tempo: Default::default(),
             music: Default::default(),
             updates: Default::default(),
@@ -762,6 +767,7 @@ impl App {
         match action {
             Action::Translation(intent) => self.translate(intent, out),
             Action::KeyTempo(intent) => self.handle_key_tempo(intent, out),
+            Action::Timing(intent) => self.time_lines(intent, now, out),
             Action::BuiltIn(intent) => self.built_in(intent, now, out),
             Action::Jam(intent) => self.jam_action(intent, now, out),
             Action::Player(Command::StartJam) => self.jam_action(crate::jam::Intent::Start(None), now, out),

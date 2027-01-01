@@ -1850,7 +1850,7 @@ Flowing	Plynulý
 Spotlight	Reflektor
 Poster	Plakát
 Find missing lyrics	Hledat chybějící texty
-Ask LRCLIB when Spotify has no lyrics for a song. It receives the title, artist, album and length of that song.	Zeptat se LRCLIB, když Spotify nemá text skladby. Dostane název, interpreta, album a délku té skladby.
+Ask LRCLIB and Genius when Spotify has no lyrics for a song. They receive the title, artist, album and length of that song.	Zeptat se LRCLIB / Genius, když Spotify nemá text skladby. Dostane název, interpreta, album a délku té skladby.
 Liquid Glass	Tekuté sklo
 Mirrored	Zrcadlový
 Deck	Paluba
@@ -1909,3 +1909,6 @@ Delete my data too	Smazat i moje data
 Your settings, your sign-in, your extensions and your listening numbers. If you leave this off, umbrify finds them again when you install it.	Nastavení, přihlášení, rozšíření a statistiky poslechu. Když to necháš vypnuté, umbrify je po nové instalaci zase najde.
 umbrify is removed	umbrify je odebrané
 Your settings and your sign-in are kept for the next time.	Nastavení a přihlášení zůstávají uložené pro příště.
+Time the lines	Načasovat řádky
+Tap or press Space when the bright line begins.	Když začne zvýrazněný řádek, klepněte nebo stiskněte mezerník.
+You timed these lines.	Tyto řádky jste načasovali vy.

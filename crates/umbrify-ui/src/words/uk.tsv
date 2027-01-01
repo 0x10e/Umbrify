@@ -1850,7 +1850,7 @@ Flowing	Плавний
 Spotlight	Прожектор
 Poster	Плакат
 Find missing lyrics	Шукати відсутні тексти
-Ask LRCLIB when Spotify has no lyrics for a song. It receives the title, artist, album and length of that song.	Питати LRCLIB, якщо у Spotify немає тексту пісні. Він отримує назву, виконавця, альбом і тривалість цього треку.
+Ask LRCLIB and Genius when Spotify has no lyrics for a song. They receive the title, artist, album and length of that song.	Питати LRCLIB / Genius, якщо у Spotify немає тексту пісні. Він отримує назву, виконавця, альбом і тривалість цього треку.
 Liquid Glass	Рідке скло
 Mirrored	Дзеркальний
 Deck	Палуба
@@ -1909,3 +1909,6 @@ Delete my data too	Видалити й мої дані
 Your settings, your sign-in, your extensions and your listening numbers. If you leave this off, umbrify finds them again when you install it.	Налаштування, вхід в обліковий запис, розширення та статистика прослуховування. Якщо залишити вимкненим, umbrify знову знайде їх після встановлення.
 umbrify is removed	umbrify вилучено
 Your settings and your sign-in are kept for the next time.	Налаштування та вхід в обліковий запис збережено до наступного разу.
+Time the lines	Розставити час рядків
+Tap or press Space when the bright line begins.	Натисніть кнопку або пробіл, коли почнеться яскравий рядок.
+You timed these lines.	Ви самі розставили час цих рядків.

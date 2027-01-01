@@ -1850,7 +1850,7 @@ Flowing	Áramló
 Spotlight	Reflektor
 Poster	Plakát
 Find missing lyrics	Hiányzó dalszövegek keresése
-Ask LRCLIB when Spotify has no lyrics for a song. It receives the title, artist, album and length of that song.	Az LRCLIB megkérdezése, ha a Spotifyon nincs szöveg egy dalhoz. A dal címét, előadóját, albumát és hosszát kapja meg.
+Ask LRCLIB and Genius when Spotify has no lyrics for a song. They receive the title, artist, album and length of that song.	Az LRCLIB / Genius megkérdezése, ha a Spotifyon nincs szöveg egy dalhoz. A dal címét, előadóját, albumát és hosszát kapja meg.
 Liquid Glass	Folyékony üveg
 Mirrored	Tükrözött
 Deck	Fedélzet
@@ -1909,3 +1909,6 @@ Delete my data too	Az adataim törlése is
 Your settings, your sign-in, your extensions and your listening numbers. If you leave this off, umbrify finds them again when you install it.	A beállításaid, a bejelentkezésed, a bővítményeid és a hallgatási statisztikád. Ha kikapcsolva hagyod, az umbrify új telepítés után újra megtalálja őket.
 umbrify is removed	Az umbrify el lett távolítva
 Your settings and your sign-in are kept for the next time.	A beállításaid és a bejelentkezésed megmaradnak a következő alkalomra.
+Time the lines	Sorok időzítése
+Tap or press Space when the bright line begins.	Koppints vagy nyomd meg a szóközt, amikor a világos sor kezdődik.
+You timed these lines.	Ezeket a sorokat te időzítetted.

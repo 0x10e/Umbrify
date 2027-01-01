@@ -36,6 +36,7 @@ mod music;
 mod music_look;
 mod music_walks;
 mod our_lyrics;
+mod own_times;
 mod panel_parity;
 mod panel_walks;
 mod panels;

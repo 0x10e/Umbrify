@@ -1850,7 +1850,7 @@ Flowing	Flytande
 Spotlight	Strålkastare
 Poster	Affisch
 Find missing lyrics	Hitta låttexter som saknas
-Ask LRCLIB when Spotify has no lyrics for a song. It receives the title, artist, album and length of that song.	Fråga LRCLIB när Spotify saknar text till en låt. Den får låtens titel, artist, album och längd.
+Ask LRCLIB and Genius when Spotify has no lyrics for a song. They receive the title, artist, album and length of that song.	Fråga LRCLIB / Genius när Spotify saknar text till en låt. Den får låtens titel, artist, album och längd.
 Liquid Glass	Flytande glas
 Mirrored	Spegelvänd
 Deck	Däck
@@ -1909,3 +1909,6 @@ Delete my data too	Radera mina data också
 Your settings, your sign-in, your extensions and your listening numbers. If you leave this off, umbrify finds them again when you install it.	Dina inställningar, din inloggning, dina tillägg och dina lyssningssiffror. Lämnar du det av hittar umbrify dem igen när du installerar det.
 umbrify is removed	umbrify är borttaget
 Your settings and your sign-in are kept for the next time.	Dina inställningar och din inloggning finns kvar till nästa gång.
+Time the lines	Tidsätt raderna
+Tap or press Space when the bright line begins.	Tryck här eller på mellanslag när den ljusa raden börjar.
+You timed these lines.	Du har tidsatt de här raderna.

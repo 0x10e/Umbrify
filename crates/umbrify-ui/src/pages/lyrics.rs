@@ -4,7 +4,7 @@ use crate::singing::place;
 use crate::theme::{self, Text, DARK};
 use crate::view::View;
 use crate::widgets::{self, Heights};
-use crate::words::{put, t};
+use crate::words::t;
 use rust_glass::context::Cursor;
 use rust_glass::prelude::*;
 use rust_glass::text::{TextAlign, TextLayout};
@@ -371,7 +371,7 @@ pub(crate) fn lines(
             if let Some(provider) = lyrics.provider_display_name.as_ref().or(lyrics.provider.as_ref()) {
                 let a = rect(x, origin.y + bottom + 20.0, width, 24.0);
                 if a.intersects(&ui.clip) {
-                    v.write(ui, a.min, &put("Lyrics provided by {0}", provider), Text::Small, quiet);
+                    v.write(ui, a.min, &crate::singing::provided_by(provider), Text::Small, quiet);
                     v.mark(ui, "lyrics-provider", a);
                 }
             }
