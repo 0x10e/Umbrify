@@ -520,3 +520,67 @@ fn the_page_below_a_viewer_takes_clicks_as_soon_as_it_closes() {
     click(&mut lab, "invite-button");
     assert!(lab.effects().iter().any(|e| matches!(e, Effect::InviteCollaborators(_))));
 }
+
+#[test]
+fn a_clip_is_heard_only_when_it_is_asked_for_and_the_music_rests() {
+    use umbrify_state::Command;
+    let heard = |lab: &Lab| lab.app_sound().map(|url| url.rsplit('/').next().unwrap().to_string());
+    let paused = |lab: &Lab| lab.effects().iter().filter(|e| matches!(e, Effect::Player(Command::Pause))).count();
+    let mut lab = paused_page("/playlist/small");
+    click(&mut lab, "watch-feed-entity-button");
+    lab.wait(100);
+    assert_eq!(heard(&lab), None, "silent until somebody wants the sound");
+    click(&mut lab, "watch-feed-sound-button");
+    lab.wait(50);
+    assert_eq!(heard(&lab).as_deref(), Some("0.mp3"));
+    assert_eq!(paused(&lab), 0, "there was nothing to pause");
+    key(&mut lab, "Down");
+    lab.wait(50);
+    assert_eq!(heard(&lab).as_deref(), Some("1.mp3"), "the next clip goes on with its own");
+    key(&mut lab, "Down");
+    lab.wait(50);
+    assert_eq!(heard(&lab), None, "this one has none");
+    key(&mut lab, "Up");
+    lab.wait(50);
+    assert_eq!(heard(&lab).as_deref(), Some("1.mp3"));
+    key(&mut lab, "m");
+    lab.wait(50);
+    assert_eq!(heard(&lab), None);
+    key(&mut lab, "m");
+    lab.wait(50);
+    assert!(heard(&lab).is_some());
+    key(&mut lab, "Escape");
+    lab.wait(600);
+    assert_eq!(heard(&lab), None, "closing ends it");
+
+    // Music that plays is paused first.
+    let setup = Setup { page: "/playlist/small".into(), width: 1280, height: 900, playing: true, ..Setup::default() };
+    let mut lab = Lab::new(&setup).unwrap();
+    if !lab.app().player.is_playing.get() {
+        click(&mut lab, "control-button-playpause");
+        lab.wait(50);
+    }
+    assert!(lab.app().player.is_playing.get());
+    click(&mut lab, "watch-feed-entity-button");
+    lab.wait(100);
+    click(&mut lab, "watch-feed-sound-button");
+    lab.wait(50);
+    assert_eq!(paused(&lab), 1);
+}
+
+#[test]
+fn an_album_shows_albums_like_it() {
+    let mut lab = page("/album/one");
+    lab.wait(300);
+    assert!(lab.requests().iter().any(|q| matches!(q, umbrify_state::Query::SimilarAlbums(_))));
+}
+
+#[test]
+fn the_create_menu_copies_a_link_to_a_blend() {
+    let mut lab = page("/");
+    click(&mut lab, "Create");
+    click(&mut lab, "global-create-blend");
+    lab.wait(50);
+    assert!(lab.effects().contains(&Effect::InviteToBlend));
+    assert!(lab.effects().iter().any(|e| matches!(e, Effect::Copy(link) if link.contains("/blend/"))));
+}

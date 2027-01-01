@@ -409,6 +409,8 @@ pub enum Action {
     Radio(Uri),
     /// Requests a collaborator invite token (`POST /playlist-permission/v1/playlist/{id}/permission-grant`).
     InviteCollaborators(Uri),
+    /// Copies a new link with which a friend can join a Blend.
+    InviteToBlend,
     SignIn,
     CancelSignIn,
     RowNotice {
@@ -483,6 +485,8 @@ pub enum Event {
         /// What the link needs so that whoever opens it may edit the playlist.
         token: Result<Text, Failure>,
     },
+    /// Answer to [`Effect::InviteToBlend`]: the link.
+    BlendInvite(Result<Text, Failure>),
     LibraryChanged,
     PlaylistChanged(Uri),
     /// The computer goes to sleep.
@@ -515,6 +519,7 @@ pub enum Effect {
     OpenUrl(String),
     Radio(Uri),
     InviteCollaborators(Uri),
+    InviteToBlend,
     /// The library changed, here or on another device.
     LibraryNews,
     SignIn,
@@ -571,8 +576,6 @@ pub struct App {
     no_output: bool,
     looking: bool,
     pub online: bool,
-    /// No request for leaving a shared playlist is known. Until this is true the menu has no entry for it. Only tests turn it on.
-    pub knows_leaving: bool,
     pub history: History,
     pub panels: Panels,
     pub player: Player,
@@ -599,6 +602,8 @@ pub struct App {
     pub saving_profile: bool,
     /// Playlists whose link is on its way.
     inviting: HashSet<Uri>,
+    /// A link to a Blend is on its way.
+    blending: bool,
     /// Changes to what the profile shows that are on their way. An answer from before them is old.
     pub(crate) saving_privacy: usize,
     /// The same for the settings of the account.
@@ -669,7 +674,6 @@ impl App {
             no_output: false,
             looking: false,
             online: true,
-            knows_leaving: false,
             history: History::new(Route::Home.into()),
             panels: Panels::new(window_width, panels),
             player: Player::default(),
@@ -696,6 +700,7 @@ impl App {
             choosing_cover: false,
             saving_profile: false,
             inviting: HashSet::new(),
+            blending: false,
             saving_privacy: 0,
             saving_account: 0,
             hiding: 0,
@@ -1062,6 +1067,12 @@ impl App {
                 out.push(Effect::InviteCollaborators(playlist))
             }
             Action::InviteCollaborators(_) => {}
+            Action::InviteToBlend if !self.online => self.toasts.show(Message::Failed(Failure::Offline), None, now),
+            Action::InviteToBlend if self.may_fetch() && !self.blending => {
+                self.blending = true;
+                out.push(Effect::InviteToBlend)
+            }
+            Action::InviteToBlend => {}
             Action::SignIn => {
                 if self.phase == Phase::SignedOut && matches!(self.sign_in, SignIn::Idle | SignIn::Failed(_)) {
                     self.sign_in = SignIn::Starting;
@@ -1148,6 +1159,15 @@ impl App {
                 }
                 Err(failure) => self.toasts.show(Message::Failed(failure), None, now),
             },
+            // The link of an account that has signed out since must not be given to the next one.
+            Event::BlendInvite(_) if !self.blending => {}
+            Event::BlendInvite(link) => {
+                self.blending = false;
+                match link {
+                    Ok(url) => self.apply(Action::Copy { text: url.to_string(), is_link: true }, now, &mut out),
+                    Err(failure) => self.toasts.show(Message::Failed(failure), None, now),
+                }
+            }
             Event::SignedIn => {
                 self.phase = Phase::Ready;
                 self.sign_in = SignIn::Idle;
@@ -1827,9 +1847,6 @@ impl App {
 
     /// Shows the result of a change at once and sends it.
     pub(crate) fn start(&mut self, change: Change, out: &mut Vec<Effect>) {
-        if matches!(change, Change::LeavePlaylist(_)) && !self.knows_leaving {
-            return;
-        }
         self.hiding += usize::from(matches!(change, Change::Hide { .. } | Change::Exclude { .. }));
         match &change {
             Change::ProfilePrivacy { .. } => self.saving_privacy += 1,
@@ -3539,14 +3556,28 @@ mod tests {
     }
 
     #[test]
-    fn a_playlist_is_left_only_where_the_request_is_known_and_leads_home() {
+    fn a_link_to_a_blend_is_asked_for_once_and_copied() {
+        let mut a = app();
+        let link = "https://open.spotify.com/blend/taste-match/x";
+        assert_eq!(a.act(Action::InviteToBlend, 0.0), [Effect::InviteToBlend]);
+        assert!(a.act(Action::InviteToBlend, 0.1).is_empty(), "one is on its way");
+        assert_eq!(a.handle(Event::BlendInvite(Ok(link.into())), 0.2), [Effect::Copy(link.into())]);
+        assert_eq!(a.toasts.shown()[0].text, Message::LinkCopied);
+        a.act(Action::InviteToBlend, 0.3);
+        a.handle(Event::BlendInvite(Err(Failure::Other)), 0.4);
+        assert_eq!(a.toasts.shown().last().unwrap().text, Message::Failed(Failure::Other));
+        // The next account must not get the link of the one before.
+        a.act(Action::InviteToBlend, 0.5);
+        a.handle(Event::SignedOut, 0.6);
+        assert!(!a.handle(Event::BlendInvite(Ok(link.into())), 0.7).contains(&Effect::Copy(link.into())));
+    }
+
+    #[test]
+    fn leaving_a_playlist_leads_home() {
         let mut a = app();
         let p = open_playlist(&mut a, 1);
         let leave = Change::LeavePlaylist(p.clone());
         let ask = Action::ShowDialog(Some(Dialog::Confirm(leave.clone())));
-        a.act(ask.clone(), 0.0);
-        assert!(a.act(Action::Confirmed, 0.0).is_empty(), "nothing is sent as long as nobody knows what to send");
-        a.knows_leaving = true;
         a.act(ask, 0.1);
         assert_eq!(a.act(Action::Confirmed, 0.1), [Effect::Change(leave.clone())]);
         a.handle(Event::Changed(leave.clone(), Err(Failure::Other)), 0.2);

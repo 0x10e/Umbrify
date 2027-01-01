@@ -273,9 +273,10 @@ pub async fn apply_with_memory(
             client.delete_playlist(&username, uri).await?;
             Ok(None)
         }
-        // The official client leaves through its native part. No address for it is known, so none is tried.
-        Change::LeavePlaylist(_) => {
-            Err(ApiError::InvalidInput("no request for leaving a playlist is known".into()).into())
+        Change::LeavePlaylist(uri) => {
+            let username = resolve_username(client, cached_username).await?;
+            client.leave_playlist(&username, uri).await?;
+            Ok(None)
         }
         Change::CreateFolder { name, folder, items } => {
             let username = resolve_username(client, cached_username).await?;

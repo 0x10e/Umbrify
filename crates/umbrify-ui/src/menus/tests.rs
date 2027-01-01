@@ -444,7 +444,7 @@ fn report_entries_match_official_client_surfaces_and_offline_state() {
 }
 
 #[test]
-fn leaving_a_playlist_is_offered_only_once_its_request_is_known() {
+fn a_playlist_of_somebody_else_can_be_left_by_its_members() {
     let mut a = app();
     let uri = Uri::playlist("shared");
     let query = umbrify_state::Query::Playlist(uri.clone(), 0);
@@ -452,11 +452,8 @@ fn leaving_a_playlist_is_offered_only_once_its_request_is_known() {
     let list = umbrify_model::Playlist { uri: uri.clone(), can_leave: Some(true), ..Default::default() };
     a.handle(Event::Answer(query, Ok(umbrify_state::Answer::Playlist(Box::new(list)))), 0.0);
     let s = Subject::one(&uri, "", None);
-    assert!(!a.knows_leaving, "nothing sends it yet");
-    let without = entries(&a, &s);
-    let rows = labels(&without);
-    assert!(!rows.contains(&"Leave playlist"), "{rows:?}");
+    let all = entries(&a, &s);
+    let rows = labels(&all);
     assert!(rows.windows(2).all(|two| two != ["|", "|"]), "one line between two groups: {rows:?}");
-    a.knows_leaving = true;
-    assert!(matches!(at(&entries(&a, &s), "Leave playlist"), Entry::Item { enabled: true, .. }));
+    assert!(matches!(at(&all, "Leave playlist"), Entry::Item { enabled: true, .. }));
 }

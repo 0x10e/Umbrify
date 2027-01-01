@@ -23,8 +23,11 @@ the page.
 Blend on Spotify.  Join on the Spotify mobile app. {link}" and says "Link copied to clipboard". If that fails, a notice
 says so.
 
-**umbrify** has neither the entry in the menu "Create" nor this page: the request for the link is in no recording, so its
-answer is unknown.
+The address is `https://spclient.wg.spotify.com/blend-invitation` (module `59429`), the body is empty, and the link is in
+`invite` of the answer.
+
+**umbrify** has the entry in the menu "Create", without this page: a click copies a new link and says so. Only the link is
+copied, not the sentence around it.
 
 The page of a received invitation, `/blend/taste-match/:invitationId`, needs `GET /v3/view-invitation/:id` and
 `PUT /v2/join/:id`. umbrify does not have them either.

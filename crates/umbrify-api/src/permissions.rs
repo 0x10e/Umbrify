@@ -1,9 +1,10 @@
-//! Invitations to a playlist (`40074`, `92799`).
+//! Invitations to a playlist (`40074`, `92799`) and to a Blend (`41524`), and leaving a playlist.
 //! Confirmed live on 30 December 2026: `permission-grant` returns protobuf even when JSON is requested.
 
-use crate::client::SpotifyClient;
+use crate::client::{encode_uri_component, SpotifyClient};
 use crate::error::ApiError;
-use crate::transport::TransportRequest;
+use crate::personal::plain_name;
+use crate::transport::{HttpMethod, TransportRequest};
 use crate::wire::{decode_fields, first_bytes, first_string, first_varint};
 use serde_json::{json, Value};
 use umbrify_model::{PermissionGrant, PermissionLevel, Uri, UriKind};
@@ -102,12 +103,33 @@ impl SpotifyClient {
         }
         parse_permission_grant(&resp.body)
     }
+
+    /// Takes the own account out of the members of somebody else's playlist.
+    pub async fn leave_playlist(&self, username: &str, playlist: &Uri) -> Result<(), ApiError> {
+        let (base, user) = (permission_path(playlist)?, encode_uri_component(&plain_name(username)?));
+        let url =
+            format!("{}{base}/permission/member/user/{user}", self.endpoints().spclient_base.trim_end_matches('/'));
+        let mut request = TransportRequest::get(url).with_coalesce(false);
+        request.method = HttpMethod::Delete;
+        self.send_write(request).await.map(drop)
+    }
+
+    /// A new link with which somebody can join a Blend with this account. Nothing else happens until it is opened.
+    pub async fn blend_invitation(&self) -> Result<String, ApiError> {
+        let url = format!("{}/blend-invitation/v1/generate", self.endpoints().spclient_base.trim_end_matches('/'));
+        let mut request = TransportRequest::get(url).with_header("Accept", "application/json").with_coalesce(false);
+        request.method = HttpMethod::Post;
+        let answer: Value = serde_json::from_slice(&self.send_write(request).await?).unwrap_or_default();
+        // It goes to the clipboard and from there to friends, so it has to be a link of the service.
+        let link = answer["invite"].as_str().filter(|l| l.starts_with("https://"));
+        link.map(String::from).ok_or_else(|| ApiError::Decode("no invitation to a Blend".into()))
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::transport::{HttpMethod, Transport, TransportResponse};
+    use crate::transport::{Transport, TransportResponse};
     use crate::wire::{write_bytes_field, write_string_field, write_varint_field};
     use async_trait::async_trait;
     use std::sync::{Arc, Mutex};
@@ -142,6 +164,37 @@ mod tests {
         write_bytes_field(&mut msg, 2, &details);
         write_bytes_field(&mut msg, 3, &ts);
         msg
+    }
+
+    #[tokio::test]
+    async fn leaving_takes_the_own_account_out_of_the_members() {
+        let seen = Arc::new(MockTransport { reply: Vec::new(), seen: Mutex::default() });
+        let client = SpotifyClient::new(seen.clone());
+        client.leave_playlist("spotify:user:an na", &Uri::playlist("pl42")).await.unwrap();
+        assert!(client.leave_playlist("anna", &Uri::album("al1")).await.is_err());
+        let seen = seen.seen.lock().unwrap();
+        assert_eq!((seen.len(), seen[0].method), (1, HttpMethod::Delete));
+        let place =
+            "https://spclient.wg.spotify.com/playlist-permission/v1/playlist/pl42/permission/member/user/an%20na";
+        assert_eq!(seen[0].url, place);
+    }
+
+    #[tokio::test]
+    async fn only_a_link_is_an_invitation_to_a_blend() {
+        let ask = |reply: &str| {
+            let seen = Arc::new(MockTransport { reply: reply.into(), seen: Mutex::default() });
+            async move { (SpotifyClient::new(seen.clone()).blend_invitation().await, seen) }
+        };
+        let (link, seen) = ask(r#"{"invite":"https://spotify.link/x"}"#).await;
+        assert_eq!(link.unwrap(), "https://spotify.link/x");
+        {
+            let request = &seen.seen.lock().unwrap()[0];
+            assert_eq!(request.method, HttpMethod::Post);
+            assert_eq!(request.url, "https://spclient.wg.spotify.com/blend-invitation/v1/generate");
+        }
+        for other in ["", "{}", r#"{"invite":"javascript:x"}"#] {
+            assert!(ask(other).await.0.is_err(), "{other}");
+        }
     }
 
     #[test]

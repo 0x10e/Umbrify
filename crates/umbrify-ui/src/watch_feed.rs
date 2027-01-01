@@ -1,5 +1,5 @@
-//! The short clips of an album, an artist or a playlist, one at a time (`watchFeedEntity`, module `80752`). They have no
-//! sound here. See docs/spec/watch-feed.md.
+//! The short clips of an album, an artist or a playlist, one at a time (`watchFeedEntity`, module `80752`). Their sound is
+//! off until somebody turns it on. See docs/spec/watch-feed.md.
 
 use crate::menus::Subject;
 use crate::motion::WATCH_SLIDE;
@@ -22,6 +22,26 @@ const AHEAD: usize = 5;
 const BESIDE: f32 = 296.;
 const BESIDE_LEAST: f32 = 220.;
 
+/// The sound of the clips. Either it is heard or the player is, never both.
+#[derive(Default)]
+pub struct Sound {
+    on: bool,
+    /// The player has rested since the sound was turned on. Before that it is still on its way to a pause.
+    rests: bool,
+    /// What the host shall play now. It is asked for anew in every frame.
+    pub wanted: Option<Arc<str>>,
+}
+
+impl Sound {
+    pub(crate) fn begin(&mut self, playing: bool) {
+        self.wanted = None;
+        if playing && self.rests {
+            self.on = false;
+        }
+        self.rests = self.on && !playing;
+    }
+}
+
 pub(crate) struct Feed {
     uri: Uri,
     title: Arc<str>,
@@ -36,6 +56,7 @@ pub(crate) struct Feed {
 /// Opens the clips of `uri` out of the picture `known` at `from`.
 pub(crate) fn open(ui: &mut Ui, v: &mut View, uri: &Uri, title: &str, known: &ImageSet, from: Rect) {
     let feed = Feed { uri: uri.clone(), title: title.into(), known: known.clone(), index: 0, down: true, help: false };
+    v.local.clip_sound = Sound::default();
     v.local.watch_feed = Some((Viewer::new(ui, v, from), feed));
 }
 
@@ -250,6 +271,23 @@ impl Feed {
             };
             v.act(Action::Copy { text, is_link: true });
         }
+        // A clip without a sound of its own keeps the button, so that the next one does not surprise.
+        let on = v.local.clip_sound.on;
+        let (icon, tip) = if on { (Icon::VolumeHigh, t("Mute")) } else { (Icon::VolumeOff, t("Unmute")) };
+        let there = v.app.online && (on || item.audio_preview_url.is_some());
+        let at = vec2(x, middle - 144.);
+        let r = widgets::icon_button(ui, v, "watch-feed-sound", at, icon, 20., on, there, tip);
+        v.mark(ui, "watch-feed-sound-button", r.rect);
+        if there && (r.clicked || viewer::key(ui, v, area, Key::Char('m'), false)) {
+            v.local.clip_sound = Sound { on: !on, ..Default::default() };
+            if !on && v.app.player.is_playing.get() {
+                v.act(Action::Player(Command::Pause));
+            }
+            ui.ctx.request_repaint();
+        }
+        if v.local.clip_sound.on && v.app.online && !v.app.player.is_playing.get() {
+            v.local.clip_sound.wanted = item.audio_preview_url.clone();
+        }
         if button(ui, v, "watch-feed-more-button", 48., Icon::More, t("More options")) {
             let mut about = Subject::one(&item.uri, &item.name, None);
             about.artists =
@@ -329,6 +367,7 @@ fn keys(ui: &mut Ui, v: &mut View, area: Rect) {
         ("↓", t("Go to next")),
         ("←", t("Save to Your Library")),
         ("→", t("Add to queue")),
+        ("M", t("Mute")),
         ("Esc", t("Close")),
     ];
     let place = rect(area.max.x - 300., area.min.y + 56., 272., 16. + 28. + 26. * lines.len() as f32 + 6.);

@@ -47,6 +47,12 @@ pub const OP_WATCH_FEED_ENTITY: PersistedOperation = PersistedOperation {
     sha256: "d1a805f815ee0c20281330317d8c00c8fce9026686a86c38bc700ccaefb9ac5c",
 };
 
+pub const OP_SIMILAR_ALBUMS: PersistedOperation = PersistedOperation {
+    name: "similarAlbumsBasedOnThisTrack",
+    kind: Query,
+    sha256: "1d1f93a737498adca2c892c73af87fc0b052afe4e1a33c989540c32413dfae17",
+};
+
 pub const OP_BROWSE_ALL: PersistedOperation = PersistedOperation {
     name: "browseAll",
     kind: Query,

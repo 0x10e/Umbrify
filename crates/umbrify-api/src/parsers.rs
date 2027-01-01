@@ -1123,6 +1123,7 @@ pub fn parse_watch_feed_entity(v: &Value, cursor: PageCursor) -> Result<WatchFee
             artists,
             canvas_url,
             canvas_thumbnail,
+            audio_preview_url: opt_arc_str(data.pointer("/previews/audioPreviews/items/0/url")),
             explicit,
             share_url,
             hashtags,
@@ -1130,6 +1131,13 @@ pub fn parse_watch_feed_entity(v: &Value, cursor: PageCursor) -> Result<WatchFee
     }
     let total_count = total_count.or_else(|| (!items.is_empty()).then(|| cursor.offset + items.len() as u64));
     Ok(WatchFeedPage { items, next_offset, total_count })
+}
+
+/// The songs without an album that goes with them have an empty list or none at all.
+pub fn parse_similar_albums(v: &Value) -> Vec<AlbumSummary> {
+    let items = v.pointer("/data/seoRecommendedTrackAlbum/items").and_then(Value::as_array);
+    let albums = items.into_iter().flatten().map(|item| item.get("data").unwrap_or(item));
+    albums.filter(|a| a["__typename"] == "Album").filter_map(|a| parse_album_summary(a, None)).collect()
 }
 
 pub(crate) fn parse_album_summary(rel: &Value, default_artist: Option<&ArtistRef>) -> Option<AlbumSummary> {
@@ -2948,6 +2956,21 @@ mod discover_tests {
     }
 
     #[test]
+    fn similar_albums_leave_out_what_is_no_album() {
+        let answer = json!({"data":{"seoRecommendedTrackAlbum":{"totalCount":3,"items":[
+            {"data":{"__typename":"Album","uri":"spotify:album:al1","name":"Harbor",
+                "artists":{"items":[{"uri":"spotify:artist:ar1","profile":{"name":"The Lanterns"}}]}}},
+            {"data":{"__typename":"NotFound"}},
+            {"data":{"__typename":"GenericError"}}
+        ]}}});
+        let found = parse_similar_albums(&answer);
+        assert_eq!(found.len(), 1);
+        assert_eq!((&found[0].uri, &*found[0].name), (&Uri::album("al1"), "Harbor"));
+        assert_eq!(&*found[0].artists[0].name, "The Lanterns");
+        assert!(parse_similar_albums(&json!({"data":{"seoRecommendedTrackAlbum":null}})).is_empty());
+    }
+
+    #[test]
     fn parse_watch_feed_entity_and_entrypoints() {
         let pl = json!({"data":{"playlistV2":{
             "__typename":"Playlist","uri":"spotify:playlist:pl1","name":"Rain",
@@ -2990,6 +3013,7 @@ mod discover_tests {
                         "explicit":"EXPLICIT"
                     },
                     "contentRating":{"label":"NONE"},
+                    "previews":{"audioPreviews":{"items":[{"url":"https://example.invalid/clip.mp3"}]}},
                     "discoveryFeedHashtags":[{"title":"#ambient","uri":"spotify:genre:ambient"}],
                     "sharingInfo":{"shareUrl":"https://open.spotify.com/track/tr1"}
                 }
@@ -3006,6 +3030,7 @@ mod discover_tests {
         assert_eq!(item.artists.len(), 1);
         assert_eq!(item.artists[0].name.as_ref(), "The Lanterns");
         assert_eq!(item.canvas_url.as_deref(), Some("https://example.invalid/loop.mp4"));
+        assert_eq!(item.audio_preview_url.as_deref(), Some("https://example.invalid/clip.mp3"));
         assert!(item.explicit);
         assert_eq!(item.hashtags.len(), 1);
         assert_eq!(item.share_url.as_deref(), Some("https://open.spotify.com/track/tr1"));

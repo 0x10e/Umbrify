@@ -320,6 +320,7 @@ Blend	ブレンド
 Organize your playlists	プレイリストを整理
 Jam	Jam
 Listen together from anywhere	どこからでも一緒に聴こう
+Copy a link that mixes your taste with a friend's	友だちと好みを混ぜ合わせるリンクをコピー
 Liked Songs	お気に入りの曲
 Your Episodes	マイエピソード
 Saved episodes	保存したエピソード
@@ -1773,6 +1774,7 @@ Doors at {0}	開場 {0}
 Show at {0}	開演 {0}
 See more events in {0}	{0}のイベントをもっと見る
 Browse more concerts	ほかのコンサートを見る
+Similar albums	似ているアルバム
 Similar events	似たイベント
 # All concerts of an artist
 {0} Tour Dates	{0}のツアー日程

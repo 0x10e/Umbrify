@@ -172,7 +172,7 @@ Three facts apply to many rows and are not repeated in each:
 | L4 Create | any | click | `7773` ✓ | Playlist, Blend, Folder, Jam | Playlist, Folder, Jam (Mixed Playlist shown only when enabled) | differs: no Blend (walk: `l4_create_uses_the_available_entries`) |
 | L5 Create: Playlist | menu open | click | `7773` | Makes a playlist and opens it | Same | matches (walk: `library_and_player_bar_controls_walk`) |
 | L6 Create: Folder | menu open | click | `7773` | Makes "New Folder" | Same | matches (walk: `folders_playback_navigation_and_menus`) |
-| L7 Create: Blend | menu open | click | `7773` | Opens the invitation page | Not there. The request for the link is in no recording (`docs/spec/blend.md`) | missing |
+| L7 Create: Blend | menu open | click | `7773` | Opens the invitation page | Copies a link at once, without the page (`docs/spec/blend.md`) | differs: no page (walk: `the_create_menu_copies_a_link_to_a_blend`) |
 | L8 Create: Jam | menu open | click | `7773` | Starts a Jam | Same | matches (walk: `l8_create_jam`) |
 | L9 Create | drop target | drag a song over it, drop | `7773` ✓ (hover) | Accepts tracks, episodes, books, albums and playlists; green ring on hover; drop creates a playlist from the dropped item(s) | Same | matches (walk: `library_and_player_bar_controls_walk`) |
 | L10 Chip | not chosen | click | `7773` ✓ | Filters the list, sub chips appear | Same | matches (walk: `filters_search_and_rail`) |
@@ -480,7 +480,7 @@ Playlist, Liked Songs, album, popular songs, and saved songs lists.
 | PL3 Cover, title | any | right click, drag | `51234` ✓ | Playlist menu, drags it | Same | matches (walk: `pl3_cover_and_title_have_the_menu_and_can_be_dragged`) |
 | PL4 Owner | any | click | `51234` ✓ | Profile | Same | matches (walk: `pl4_the_owner_leads_to_the_profile`) |
 | PL5 Play | any | click | `73617` ✓ | Plays, pauses | Same | matches (walk: `playlist_actions_and_edit_request`) |
-| PL6 Preview picture | has one | click | `73617`, `80752` ✓ (shown) | Opens the watch feed | Opens the clips (`watchFeedEntity`) with save, queue, copy link, wheel and keys, without sound | differs: no sound (walk: `pl6_a7_ar6_watch_feed_opens_navigates_saves_queues_and_closes`) |
+| PL6 Preview picture | has one | click | `73617`, `80752` ✓ (shown) | Opens the watch feed | Opens the clips (`watchFeedEntity`) with save, queue, copy link, wheel, keys and sound | matches (walk: `pl6_a7_ar6_watch_feed_opens_navigates_saves_queues_and_closes`) |
 | PL7 Shuffle | any | click | `73617` ✓ | Off, on, smart | Same | matches (walk: to write) |
 | PL8 Save | other people's | click | `73617` ✓ | Saves, message | Same | matches (walk: `pl8_save_a_foreign_list`) |
 | PL9 Download | any | click | `73617` | Downloads | Not there: umbrify downloads nothing | missing |
@@ -527,7 +527,7 @@ Playlist, Liked Songs, album, popular songs, and saved songs lists.
 | A4 Title | any | click | `35145` | Nothing | Nothing | matches (walk: `a3_a4_cover_and_title_of_an_album`) |
 | A5 Artist | any | click | `35145` ✓ | Artist page | Same | matches (walk: `a5_a6_a10_artist_play_shuffle_and_more_of_an_album`) |
 | A6 Play, Shuffle | any | click | `35145` ✓ | Plays, pauses. Shuffle on, off | Same | matches (walk: `a5_a6_a10_artist_play_shuffle_and_more_of_an_album`) |
-| A7 Preview picture | has one | click | `35145`, `80752` ✓ (shown) | Opens the watch feed | Opens the clips (`watchFeedEntity`) with save, queue, copy link, wheel and keys, without sound | differs: no sound (walk: `pl6_a7_ar6_watch_feed_opens_navigates_saves_queues_and_closes`) |
+| A7 Preview picture | has one | click | `35145`, `80752` ✓ (shown) | Opens the watch feed | Opens the clips (`watchFeedEntity`) with save, queue, copy link, wheel, keys and sound | matches (walk: `pl6_a7_ar6_watch_feed_opens_navigates_saves_queues_and_closes`) |
 | A8 Save | not saved, saved | click | `35145` ✓ | Saves, removes, message | Same | matches (walk: `a8_save_an_album_and_take_it_out_again`) |
 | A9 Download | any | click | `35145` ✓ (shown) | Downloads | Not there: umbrify downloads nothing | missing |
 | A10 More | any | click | `35145` ✓ | Album menu | Same | matches (walk: `a5_a6_a10_artist_play_shuffle_and_more_of_an_album`) |
@@ -549,7 +549,7 @@ Playlist, Liked Songs, album, popular songs, and saved songs lists.
 | AR3 Badge | verified | click | `43395` ✓ | Opens the badges window | Same | matches (walk: `artist_follow_badges_and_popular`) |
 | AR4 Monthly listeners | any | click | `85637` ✓ | Plain text | Same | matches (walk: `ar1_ar2_ar4_the_banner_and_the_listeners_do_nothing_and_the_name_stands_for_the_artist`) |
 | AR5 Play | any | click | `85637` ✓ | Plays the popular songs | Same | matches (walk: `ar5_ar7_ar10_play_shuffle_and_more_of_an_artist`) |
-| AR6 Preview picture | has one | click | `85637`, `80752` ✓ (shown) | Opens the watch feed | Opens the clips (`watchFeedEntity`) with save, queue, copy link, wheel and keys, without sound | differs: no sound (walk: `pl6_a7_ar6_watch_feed_opens_navigates_saves_queues_and_closes`) |
+| AR6 Preview picture | has one | click | `85637`, `80752` ✓ (shown) | Opens the watch feed | Opens the clips (`watchFeedEntity`) with save, queue, copy link, wheel, keys and sound | matches (walk: `pl6_a7_ar6_watch_feed_opens_navigates_saves_queues_and_closes`) |
 | AR7 Shuffle | any | click | `85637` ✓ | On, off | Same | matches (walk: `ar5_ar7_ar10_play_shuffle_and_more_of_an_artist`) |
 | AR8 Follow | any | click | `85637` ✓ | Follows, unfollows | Same | matches (walk: `artist_follow_badges_and_popular`) |
 | AR9 Allow to play this artist | blocked | click | `85637` ✓ | Unblocks, play and Follow return | Same | matches (walk: `ar9_unblocking_brings_play_and_follow_back`) |

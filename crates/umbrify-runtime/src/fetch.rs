@@ -599,6 +599,7 @@ pub async fn fetch(
                 None => known.map(Answer::Lyrics),
             }
         }
+        Query::SimilarAlbums(uri) => client.similar_albums(uri).await.map(Answer::SimilarAlbums),
         Query::Credits(uri) => client.track_credits(uri).await.map(Answer::Credits),
         Query::TrackDetails(uri) => client.track_metadata(uri).await.map(|found| Answer::TrackDetails(Box::new(found))),
         Query::Shades(url) => {

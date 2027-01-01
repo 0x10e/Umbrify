@@ -146,7 +146,7 @@ Active while the Watch Feed overlay is open:
 - `Down`: Next item
 - `Left`: Add to Library
 - `Right`: Add to Queue
-- `m`: Mute / Unmute preview (umbrify has no sound there, see [watch-feed.md](watch-feed.md))
+- `m`: Mute / Unmute preview (see [watch-feed.md](watch-feed.md))
 
 ### 6.3 Grid / List / Search Dropdown / Queue / Settings Shortcuts
 - **Tracklist & Playlist Grid** ([track-row.md](./track-row.md)): `Up`/`Down`/`Left`/`Right` cell navigation, `Home`/`End`, `PageUp`/`PageDown`, `Ctrl+A` select all, `Ctrl+C`/`Ctrl+X`/`Ctrl+V` copy/cut/paste tracks, `Delete`/`Backspace` remove from editable playlist, `Escape` clear selection.

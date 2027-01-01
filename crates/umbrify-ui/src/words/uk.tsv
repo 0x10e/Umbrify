@@ -320,6 +320,7 @@ Blend	Blend
 Organize your playlists	Розкладіть плейлисти по місцях
 Jam	Jam
 Listen together from anywhere	Слухайте разом звідки завгодно
+Copy a link that mixes your taste with a friend's	Скопіюй посилання, яке змішає твій смак зі смаком друга
 Liked Songs	Уподобані пісні
 Your Episodes	Мої епізоди
 Saved episodes	Збережені епізоди
@@ -1773,6 +1774,7 @@ Doors at {0}	Вхід з {0}
 Show at {0}	Початок о {0}
 See more events in {0}	Інші концерти: {0}
 Browse more concerts	Інші концерти
+Similar albums	Схожі альбоми
 Similar events	Схожі концерти
 # All concerts of an artist
 {0} Tour Dates	{0}: дати туру

@@ -320,6 +320,7 @@ Blend	Blend
 Organize your playlists	Organizza le tue playlist
 Jam	Jam
 Listen together from anywhere	Ascolta con altre persone, ovunque
+Copy a link that mixes your taste with a friend's	Copia un link che unisce i tuoi gusti a quelli di un amico
 Liked Songs	Brani che ti piacciono
 Your Episodes	I tuoi episodi
 Saved episodes	Episodi salvati
@@ -1773,6 +1774,7 @@ Doors at {0}	Apertura porte: {0}
 Show at {0}	Inizio: {0}
 See more events in {0}	Vedi altri eventi in questa località: {0}
 Browse more concerts	Sfoglia altri concerti
+Similar albums	Album simili
 Similar events	Eventi simili
 # All concerts of an artist
 {0} Tour Dates	Date del tour di {0}

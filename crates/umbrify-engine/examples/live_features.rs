@@ -189,6 +189,57 @@ async fn jam(session: SessionManager, client: SpotifyClient, root: PathBuf) {
     drop(engine);
 }
 
+/// Whether the clips of some artists have a sound that our player can read. Nothing is heard.
+async fn clips(client: &SpotifyClient) {
+    let found = client.search("queen", SearchTab::Artists, PageCursor::first(5)).await.map(|f| f.artists.items);
+    for card in found.unwrap_or_default() {
+        let feed = client.artist(&card.uri).await.ok().and_then(|a| a.feed_uri);
+        let Some(feed) = feed else { continue };
+        let Ok(page) = client.watch_feed_entity(&feed, PageCursor::first(25)).await else { continue };
+        let urls: Vec<_> = page.items.iter().filter_map(|i| i.audio_preview_url.clone()).collect();
+        let secure = urls.iter().filter(|u| u.starts_with("https://")).count();
+        println!("clips: {}, with sound {}, secure {secure}", page.items.len(), urls.len());
+        let Some(url) = urls.first() else { continue };
+        let Ok(data) = reqwest::get(&**url).await.and_then(|a| a.error_for_status()) else { continue };
+        let data = data.bytes().await.map(|b| b.to_vec()).unwrap_or_default();
+        let bytes = data.len();
+        let decoder = umbrify_audio::decode::Decoder::open(&umbrify_audio::Reader::memory(data));
+        let Ok(Some(mut decoder)) = decoder else { return println!("  {bytes} bytes that cannot be read") };
+        let (mut block, mut frames, mut loudest) = (Vec::new(), 0, 0.0f32);
+        while let umbrify_audio::decode::Step::Done = decoder.next(&mut block) {
+            frames += block.len() / 2;
+            loudest = block.iter().fold(loudest, |l, s| l.max(s.abs()));
+            block.clear();
+        }
+        return println!("  {bytes} bytes, {} s, loudest {loudest:.2}", frames as u32 / decoder.rate());
+    }
+}
+
+/// Similar albums, a link to a Blend, and who may leave a playlist. Nobody is invited and nothing is left.
+async fn more(client: &SpotifyClient) {
+    let songs = client.search("queen", SearchTab::Tracks, PageCursor::first(3)).await.map(|f| f.tracks.items);
+    for song in songs.unwrap_or_default() {
+        let found = client.similar_albums(&song.uri).await;
+        let whole =
+            |a: &umbrify_model::AlbumSummary| !a.name.is_empty() && !a.artists.is_empty() && !a.images.is_empty();
+        println!("similar albums: {:?}", found.map(|f| (f.len(), f.iter().filter(|a| whole(a)).count())));
+    }
+    clips(client).await;
+    let link = client.blend_invitation().await;
+    println!("blend: {:?}", link.map(|l| l.split('/').nth(2).map(String::from)));
+    let me = client.account_profile().await.map(|a| a.username).unwrap_or_default();
+    let rows = client.rootlist(&me).await.unwrap_or_default();
+    let lists = rows.iter().filter(|r| r.uri.kind() == umbrify_model::UriKind::Playlist);
+    let (mut asked, mut can_leave) = (0, 0);
+    for row in lists.take(40) {
+        if let Ok(list) = client.playlist(&row.uri, PageCursor::first(1)).await {
+            asked += 1;
+            can_leave += usize::from(list.can_leave == Some(true));
+        }
+    }
+    println!("playlists: {asked} asked, {can_leave} can be left");
+}
+
 #[tokio::main]
 async fn main() {
     let root = PathBuf::from(std::env::var("UMBRIFY_LAB_ROOT").expect("UMBRIFY_LAB_ROOT"));
@@ -213,6 +264,7 @@ async fn main() {
         "spoken" => println!("{:?}", spoken(&client).await),
         "play" => play(session, client, root).await,
         "jam" => jam(session, client, root).await,
-        _ => panic!("login, spoken, play or jam"),
+        "more" => more(&client).await,
+        _ => panic!("login, spoken, play, jam or more"),
     }
 }

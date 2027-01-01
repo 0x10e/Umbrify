@@ -204,7 +204,7 @@ Synthetic dragenter and dragover from an album track were accepted over both a l
 
 ## Create menu and sidebar walks on Windows 1.3.14.3042
 
-The four base actions in module 7773 are Playlist, Blend, Folder and Jam. umbrify leaves out Blend, see [Blend](blend.md).
+The four base actions in module 7773 are Playlist, Blend, Folder and Jam. Blend copies a link at once, see [Blend](blend.md).
 The conditional Mixed Playlist row in §4 is present in the operator's
 create-menu-open captures at 800×600, 1440×900 and 1920×1080. Each has
 five menu items, with the second row 64 px tall and a 34×16 px badge.

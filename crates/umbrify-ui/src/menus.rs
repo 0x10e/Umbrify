@@ -711,8 +711,7 @@ pub fn entries(app: &App, s: &Subject) -> Vec<Entry> {
                     ));
                 }
             }
-            // There only once the request behind it is known.
-            if app.knows_leaving && metadata.and_then(|p| p.can_leave) == Some(true) {
+            if metadata.and_then(|p| p.can_leave) == Some(true) {
                 divider(&mut out);
                 let row = plain("Leave playlist", dialog(Dialog::Confirm(Change::LeavePlaylist(u.clone()))));
                 out.push(available(row, app.online));

@@ -1592,6 +1592,7 @@ pub(crate) fn answer_with_library(query: &Query, count: usize) -> Answer {
                 sources: vec!["Quiet Valley Records".into()],
             })
         }
+        Query::SimilarAlbums(song) => Answer::SimilarAlbums((0..8).map(|i| album(("like", song.as_str(), i))).collect()),
         Query::Shades(_) => Answer::Shades(None),
         Query::Concerts(ask) => Answer::Concerts(concerts::answer(ask)),
         Query::WatchFeed(uri, at) => {
@@ -1623,6 +1624,8 @@ pub(crate) fn answer_with_library(query: &Query, count: usize) -> Answer {
                             .collect(),
                         canvas_url: Some(format!("https://example.invalid/watch-feed/{i}.mp4").into()),
                         canvas_thumbnail: images(&format!("wf-poster-{i}"), false),
+                        // The third one has no sound.
+                        audio_preview_url: (i != 2).then(|| format!("https://example.invalid/watch-feed/{i}.mp3").into()),
                         explicit: i % 2 == 1,
                         share_url: Some(format!("https://open.spotify.com/track/{}", t.uri.id()).into()),
                         hashtags: vec![

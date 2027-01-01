@@ -320,6 +320,7 @@ Blend	Blend
 Organize your playlists	Rendszerezd a lejátszási listáidat
 Jam	Jam
 Listen together from anywhere	Hallgassatok zenét együtt, bárhonnan
+Copy a link that mixes your taste with a friend's	Másolj egy linket, amely összekeveri az ízlésed egy barátéval
 Liked Songs	Kedvelt dalok
 Your Episodes	Saját epizódok
 Saved episodes	Mentett epizódok
@@ -1773,6 +1774,7 @@ Doors at {0}	Kapunyitás: {0}
 Show at {0}	Kezdés: {0}
 See more events in {0}	További koncertek itt: {0}
 Browse more concerts	További koncertek böngészése
+Similar albums	Hasonló albumok
 Similar events	Hasonló koncertek
 # All concerts of an artist
 {0} Tour Dates	{0} turnéállomásai

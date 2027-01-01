@@ -169,6 +169,7 @@ impl Interface {
         self.local.video.wanted = None;
         self.local.video.animate_while_paused = false;
         self.local.feed_preview = None;
+        self.local.clip_sound.begin(self.app.player.is_playing.get());
         self.local.video.preview_wanted = None;
         self.local.cinema.begin(self.app.player.playing.is_some());
         let mut turned = None;

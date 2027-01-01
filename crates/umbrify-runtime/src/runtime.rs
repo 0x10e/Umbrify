@@ -408,6 +408,7 @@ enum Command {
     Jam(u64, umbrify_model::jam::Request),
     Radio(umbrify_model::Uri),
     InviteCollaborators(umbrify_model::Uri),
+    InviteToBlend,
     Fetch(Query),
     Change(Change),
     Forget(Query),
@@ -528,6 +529,7 @@ impl Dispatcher {
                     Some(Command::Jam(id,request)) => self.jam(id,request),
                     Some(Command::Radio(uri)) => self.radio(uri),
                     Some(Command::InviteCollaborators(playlist)) => self.invite_collaborators(playlist),
+                    Some(Command::InviteToBlend) => self.invite_to_blend(),
                     Some(Command::Forget(q)) => {
                         if let Some((task, _)) = self.queries.remove(&q) {
                             task.abort();
@@ -927,6 +929,19 @@ impl Dispatcher {
         );
     }
 
+    fn invite_to_blend(&mut self) {
+        if !self.signed_in {
+            self.shared.emit(Event::BlendInvite(Err(Failure::SignedOut)));
+            return;
+        }
+        let shared = self.shared.clone();
+        let task = self.tasks.spawn(async move {
+            let link = shared.client.blend_invitation().await;
+            Event::BlendInvite(link.map(Into::into).map_err(|e| failure_from_api(&e)))
+        });
+        self.pending.insert(task.id(), Pending { event: Event::BlendInvite(Err(Failure::Other)), waiters: 1 });
+    }
+
     fn change(&mut self, change: Change) {
         if !self.signed_in {
             self.shared.emit(Event::Changed(change, Err(Failure::SignedOut)));
@@ -1265,6 +1280,9 @@ impl Runtime {
             }
             Effect::Radio(uri) => {
                 let _ = self.commands.send(Command::Radio(uri));
+            }
+            Effect::InviteToBlend => {
+                let _ = self.commands.send(Command::InviteToBlend);
             }
             Effect::InviteCollaborators(playlist) => {
                 let _ = self.commands.send(Command::InviteCollaborators(playlist));

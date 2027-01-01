@@ -993,10 +993,6 @@ fn leaving_a_shared_playlist_asks_first_and_sends_one_change() {
     ] {
         let mut l =
             Lab::new(&Setup { page: format!("/playlist/{id}"), width, height: 600, ..Default::default() }).unwrap();
-        click(&mut l, "more-button");
-        assert!(!seen(&l, "menu-item: Leave playlist"), "nothing can be sent yet");
-        key(&mut l, "Escape");
-        l.know_leaving();
         let leave = Effect::Change(Change::LeavePlaylist(Uri::playlist(id)));
         let sent = |l: &Lab| l.effects().iter().filter(|e| **e == leave).count();
         for answer in ["Not now", "Leave playlist"] {

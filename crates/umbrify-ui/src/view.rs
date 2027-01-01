@@ -62,6 +62,7 @@ pub struct Local {
     pub video: crate::panel::Video,
     /// The card that shows its preview in this frame.
     pub feed_preview: Option<umbrify_model::Uri>,
+    pub clip_sound: crate::watch_feed::Sound,
     pub miniplayer: umbrify_state::miniplayer::Miniplayer,
     pub cinema: crate::fullscreen::Cinema,
     /// How loud our own player is, 0 to 1. The host sets it before every frame while [`crate::Interface::listens`].

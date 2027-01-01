@@ -320,6 +320,7 @@ Blend	Blend
 Organize your playlists	Ordna dina spellistor
 Jam	Jam
 Listen together from anywhere	Lyssna tillsammans var ni än är
+Copy a link that mixes your taste with a friend's	Kopiera en länk som blandar din smak med en väns
 Liked Songs	Gillade låtar
 Your Episodes	Dina avsnitt
 Saved episodes	Sparade avsnitt
@@ -1773,6 +1774,7 @@ Doors at {0}	Insläpp {0}
 Show at {0}	Börjar {0}
 See more events in {0}	Se fler evenemang i {0}
 Browse more concerts	Bläddra bland fler konserter
+Similar albums	Liknande album
 Similar events	Liknande evenemang
 # All concerts of an artist
 {0} Tour Dates	Turnédatum för {0}

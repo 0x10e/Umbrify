@@ -340,6 +340,7 @@ pub(super) const WORDS: &[(&str, &str)] = &[
     ("Blend", "Karma"),
     ("Organize your playlists", "Çalma listelerini düzenle"),
     ("Jam", "Jam"),
+    ("Copy a link that mixes your taste with a friend's", "Zevkini bir arkadaşınınkiyle karıştıran bir bağlantı kopyala"),
     ("Listen together from anywhere", "Her yerden birlikte dinleyin"),
     ("Liked Songs", "Beğenilen Şarkılar"),
     ("Your Episodes", "Bölümlerin"),
@@ -1870,6 +1871,7 @@ pub(super) const WORDS: &[(&str, &str)] = &[
     ("Show at {0}", "Başlangıç: {0}"),
     ("See more events in {0}", "Şuradaki diğer etkinlikleri gör: {0}"),
     ("Browse more concerts", "Diğer konserlere göz at"),
+    ("Similar albums", "Benzer albümler"),
     ("Similar events", "Benzer etkinlikler"),
     // All concerts of an artist
     ("{0} Tour Dates", "{0} Turne Tarihleri"),
