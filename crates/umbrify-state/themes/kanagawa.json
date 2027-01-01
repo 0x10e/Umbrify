@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "kanagawa",
+  "name": "Kanagawa",
+  "about": "Ink blue and faded gold, after the wave by Hokusai.",
+  "credit": "Colors by Tommaso Laurenzi (Kanagawa).",
+  "source": "https://github.com/rebelot/kanagawa.nvim",
+  "license": "MIT",
+  "style": {
+    "panel_radius": 6,
+    "cover_radius": 4,
+    "tint": 0.5
+  },
+  "schemes": [
+    {
+      "name": "Wave",
+      "window": "#16161d",
+      "panel": "#1f1f28",
+      "raised": "#2a2a37",
+      "hover": "#363646",
+      "text": "#dcd7ba",
+      "subdued": "#c8c093",
+      "accent": "#7e9cd8",
+      "error": "#e82424",
+      "glow": "#957fb8"
+    },
+    {
+      "name": "Dragon",
+      "window": "#0d0c0c",
+      "panel": "#181616",
+      "raised": "#282727",
+      "hover": "#393836",
+      "text": "#c5c9c5",
+      "subdued": "#a6a69c",
+      "accent": "#c4b28a",
+      "error": "#c4746e",
+      "glow": "#8ba4b0"
+    }
+  ]
+}

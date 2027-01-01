@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "id": "sunset",
+  "name": "Sunset",
+  "about": "The last light of a warm evening.",
+  "style": {
+    "backdrop": "gradient",
+    "clear": 0.3,
+    "panels": "floating",
+    "gap": 10,
+    "panel_radius": 14,
+    "card_radius": 10,
+    "cover_radius": 8,
+    "player": "floating",
+    "tint": 0.7
+  },
+  "schemes": [
+    {
+      "name": "Dusk",
+      "window": "#140a12",
+      "panel": "#1f111a",
+      "raised": "#2e1b27",
+      "hover": "#3d2634",
+      "text": "#fff3ec",
+      "subdued": "#d2b2b0",
+      "accent": "#ff8f5a",
+      "glow": "#8c2f5d"
+    },
+    {
+      "name": "Dawn",
+      "window": "#fbe3d6",
+      "panel": "#fff6f0",
+      "raised": "#ffffff",
+      "hover": "#fbe9df",
+      "text": "#2b1712",
+      "subdued": "#75544a",
+      "accent": "#b8431f",
+      "glow": "#f6b2a0"
+    }
+  ]
+}

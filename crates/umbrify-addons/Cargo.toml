@@ -1,0 +1,16 @@
+[package]
+name = "umbrify-addons"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+umbrify-api.workspace = true
+umbrify-ext.workspace = true
+umbrify-model.workspace = true
+umbrify-state.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+reqwest.workspace = true
+tokio = { workspace = true, features = ["time"] }
+tempfile = "3"

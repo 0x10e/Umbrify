@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "neon-dusk",
+  "name": "Neon Dusk",
+  "about": "Violet dusk with a neon pink or cyan light.",
+  "style": {
+    "backdrop": "gradient",
+    "panels": "floating",
+    "gap": 10,
+    "panel_radius": 14,
+    "card_radius": 10,
+    "cover_radius": 8,
+    "player": "floating",
+    "tint": 0.6
+  },
+  "schemes": [
+    {
+      "name": "Pink",
+      "window": "#0d0718",
+      "panel": "#170e28",
+      "raised": "#24183c",
+      "hover": "#322252",
+      "text": "#f6f0ff",
+      "subdued": "#bfb0d8",
+      "accent": "#ff5fc4",
+      "error": "#ff6b7d",
+      "glow": "#8a2be2"
+    },
+    {
+      "name": "Cyan",
+      "window": "#07101c",
+      "panel": "#0e1a2b",
+      "raised": "#172940",
+      "hover": "#213854",
+      "text": "#eefaff",
+      "subdued": "#a9c3d6",
+      "accent": "#3fe0ff",
+      "error": "#ff6b7d",
+      "glow": "#5b3fd6"
+    }
+  ]
+}

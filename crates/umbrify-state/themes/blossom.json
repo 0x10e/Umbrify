@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "blossom",
+  "name": "Blossom",
+  "about": "Soft and round, in the colors of a cherry tree.",
+  "style": {
+    "density": "roomy",
+    "gap": 12,
+    "panel_radius": 22,
+    "card_radius": 16,
+    "control_radius": 10,
+    "cover_radius": 14,
+    "player": "rounded",
+    "tint": 0.5
+  },
+  "schemes": [
+    {
+      "name": "Petal",
+      "window": "#f7dfe7",
+      "panel": "#fff6f9",
+      "raised": "#ffffff",
+      "hover": "#fce8ee",
+      "text": "#2c1620",
+      "subdued": "#74525f",
+      "accent": "#b52e62"
+    },
+    {
+      "name": "Night tree",
+      "window": "#120b10",
+      "panel": "#1c1219",
+      "raised": "#2a1c26",
+      "hover": "#392733",
+      "text": "#fdf1f6",
+      "subdued": "#cdb0be",
+      "accent": "#ff9dc0"
+    }
+  ]
+}

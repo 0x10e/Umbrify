@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "espresso",
+  "name": "Espresso",
+  "about": "Brown and cream, with thin lines and letters of a book.",
+  "style": {
+    "panels": "outlined",
+    "font": "serif",
+    "gap": 8,
+    "panel_radius": 10,
+    "card_radius": 6,
+    "cover_radius": 4,
+    "tint": 0.4
+  },
+  "schemes": [
+    {
+      "name": "Dark roast",
+      "window": "#0f0b08",
+      "panel": "#19130f",
+      "raised": "#261e18",
+      "hover": "#342a22",
+      "text": "#f7eee3",
+      "subdued": "#c3b09c",
+      "accent": "#d9a066"
+    },
+    {
+      "name": "Crema",
+      "window": "#e9dccb",
+      "panel": "#faf4ea",
+      "raised": "#fffdf8",
+      "hover": "#f0e5d6",
+      "text": "#291d13",
+      "subdued": "#685541",
+      "accent": "#8a4f1d"
+    }
+  ]
+}

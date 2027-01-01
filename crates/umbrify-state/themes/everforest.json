@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "everforest",
+  "name": "Everforest",
+  "about": "Forest green, soft and low in contrast.",
+  "credit": "Colors by sainnhe (Everforest).",
+  "source": "https://github.com/sainnhe/everforest",
+  "license": "MIT",
+  "style": {
+    "panel_radius": 10,
+    "cover_radius": 6,
+    "tint": 0.5
+  },
+  "schemes": [
+    {
+      "name": "Dark",
+      "window": "#232a2e",
+      "panel": "#2d353b",
+      "raised": "#3d484d",
+      "hover": "#475258",
+      "text": "#d3c6aa",
+      "subdued": "#9da9a0",
+      "accent": "#a7c080",
+      "error": "#e67e80",
+      "glow": "#83c092"
+    },
+    {
+      "name": "Light",
+      "window": "#efebd4",
+      "panel": "#fdf6e3",
+      "raised": "#f4f0d9",
+      "hover": "#e6e2cc",
+      "text": "#5c6a72",
+      "subdued": "#708089",
+      "accent": "#8da101",
+      "error": "#f85552",
+      "glow": "#35a77c"
+    }
+  ]
+}

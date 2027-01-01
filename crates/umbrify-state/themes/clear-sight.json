@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "clear-sight",
+  "name": "Clear Sight",
+  "about": "The strongest contrast, with a line around each panel, for eyes that need it.",
+  "style": {
+    "panels": "outlined",
+    "panel_radius": 4,
+    "card_radius": 4,
+    "control_radius": 4,
+    "cover_radius": 2,
+    "tint": 0.0
+  },
+  "schemes": [
+    {
+      "name": "Dark",
+      "window": "#000000",
+      "panel": "#000000",
+      "raised": "#1a1a1a",
+      "hover": "#333333",
+      "text": "#ffffff",
+      "subdued": "#e6e6e6",
+      "accent": "#ffe600",
+      "error": "#ff8080",
+      "line": "#ffffff"
+    },
+    {
+      "name": "Light",
+      "window": "#ffffff",
+      "panel": "#ffffff",
+      "raised": "#ededed",
+      "hover": "#d6d6d6",
+      "text": "#000000",
+      "subdued": "#262626",
+      "accent": "#0033b3",
+      "error": "#a80000",
+      "line": "#000000"
+    }
+  ]
+}

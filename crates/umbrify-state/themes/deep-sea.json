@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "deep-sea",
+  "name": "Deep Sea",
+  "about": "Dark blue water with a light far below.",
+  "style": {
+    "backdrop": "gradient",
+    "clear": 0.25,
+    "gap": 10,
+    "panel_radius": 16,
+    "card_radius": 10,
+    "cover_radius": 10,
+    "player": "rounded",
+    "handle": "eye"
+  },
+  "schemes": [
+    {
+      "name": "Abyss",
+      "window": "#020a12",
+      "panel": "#07141f",
+      "raised": "#0e2130",
+      "hover": "#153044",
+      "text": "#eaf6fb",
+      "subdued": "#9dbccb",
+      "accent": "#3fd0c9",
+      "glow": "#0a4d68"
+    },
+    {
+      "name": "Reef",
+      "window": "#041216",
+      "panel": "#0a1d22",
+      "raised": "#122d33",
+      "hover": "#1b3e46",
+      "text": "#ecf9f6",
+      "subdued": "#a2c5c0",
+      "accent": "#ff8a73",
+      "glow": "#0f6a63"
+    },
+    {
+      "name": "Shore",
+      "window": "#dcebef",
+      "panel": "#f5fafb",
+      "raised": "#ffffff",
+      "hover": "#e4eff2",
+      "text": "#0c1f27",
+      "subdued": "#47616b",
+      "accent": "#0b6e83",
+      "glow": "#8fcfd6"
+    }
+  ]
+}

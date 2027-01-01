@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "phosphor",
+  "name": "Phosphor",
+  "about": "An old terminal: one color, square corners and letters of equal width.",
+  "style": {
+    "panels": "outlined",
+    "player": "full",
+    "density": "compact",
+    "font": "mono",
+    "gap": 4,
+    "panel_radius": 0,
+    "card_radius": 0,
+    "control_radius": 0,
+    "cover_radius": 0,
+    "tint": 0
+  },
+  "schemes": [
+    {
+      "name": "Green",
+      "window": "#000500",
+      "panel": "#030b04",
+      "raised": "#0a170c",
+      "hover": "#112414",
+      "text": "#b9f8c0",
+      "subdued": "#6fbf7a",
+      "accent": "#3cff66",
+      "line": "#1d4a25"
+    },
+    {
+      "name": "Amber",
+      "window": "#060300",
+      "panel": "#0d0802",
+      "raised": "#1a1106",
+      "hover": "#281a0a",
+      "text": "#ffdfaa",
+      "subdued": "#c99a55",
+      "accent": "#ffb000",
+      "line": "#4f3710"
+    }
+  ]
+}

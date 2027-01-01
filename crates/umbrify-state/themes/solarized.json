@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "solarized",
+  "name": "Solarized",
+  "about": "Measured contrast on deep teal or warm paper.",
+  "credit": "Colors by Ethan Schoonover (Solarized).",
+  "source": "https://github.com/altercation/solarized",
+  "license": "MIT",
+  "style": {
+    "panel_radius": 6,
+    "cover_radius": 3,
+    "tint": 0.5
+  },
+  "schemes": [
+    {
+      "name": "Dark",
+      "window": "#00212b",
+      "panel": "#002b36",
+      "raised": "#073642",
+      "hover": "#0d4655",
+      "text": "#eee8d5",
+      "subdued": "#93a1a1",
+      "accent": "#2aa198",
+      "error": "#dc322f",
+      "glow": "#268bd2"
+    },
+    {
+      "name": "Light",
+      "window": "#eee8d5",
+      "panel": "#fdf6e3",
+      "raised": "#f5efdc",
+      "hover": "#e4ddc8",
+      "text": "#073642",
+      "subdued": "#586e75",
+      "accent": "#268bd2",
+      "error": "#dc322f",
+      "glow": "#2aa198"
+    }
+  ]
+}

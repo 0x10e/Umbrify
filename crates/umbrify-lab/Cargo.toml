@@ -1,0 +1,45 @@
+[package]
+name = "umbrify-lab"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+# One program instead of one for every file. See tests/all.rs.
+autotests = false
+
+[[test]]
+name = "all"
+
+[[test]]
+name = "light_rows"
+
+[[test]]
+name = "pictures_bench"
+
+[dependencies]
+async-trait = "0.1"
+umbrify-api.workspace = true
+umbrify-runtime.workspace = true
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+reqwest.workspace = true
+ring = "0.17"
+rust-glass = { path = "../../vendor/rust-glass", features = ["marks"] }
+tokio.workspace = true
+time = { version = "0.3", features = ["formatting"] }
+umbrify-beat.workspace = true
+umbrify-model.workspace = true
+umbrify-state.workspace = true
+umbrify-ui.workspace = true
+umbrify-addons = { path = "../umbrify-addons" }
+png = "0.17"
+serde.workspace = true
+serde_json.workspace = true
+wuff = "0.2"
+
+[dev-dependencies]
+tempfile = "3"
+
+[target.'cfg(windows)'.dev-dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_System_ProcessStatus",
+    "Win32_System_Threading",
+] }
