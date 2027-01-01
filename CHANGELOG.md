@@ -2,7 +2,7 @@
 
 What umbrify changed in the code that it started from. `NOTICE.md` names that code and its license.
 
-## Unreleased
+## 0.11.0, 2027-01-01
 
 ### Added
 
