@@ -310,10 +310,16 @@ fn copyright(line: &str) -> String {
     rest.into()
 }
 
+/// How many cards [`widgets::grid`] puts beside each other here.
+fn one_row(ui: &Ui) -> usize {
+    let width = ui.available_width();
+    widgets::columns(width - 2. * music::side(width) + 24.)
+}
+
 fn more(ui: &mut Ui, v: &mut View, a: &AlbumPage) {
     let Album { artists, uri, .. } = &a.album;
     let Some(artist) = artists.first() else { return };
-    let n = widgets::columns(ui.available_width());
+    let n = one_row(ui);
     let cards: Vec<_> = a.more.iter().take(n + 1).filter(|item| item.uri != *uri).take(n).cloned().collect();
     if cards.is_empty() {
         return;
@@ -332,7 +338,7 @@ fn similar(ui: &mut Ui, v: &mut View, album: &Uri, song: &Uri) {
     }
     v.act(Action::Want(Query::SimilarAlbums(song.clone())));
     let Some(found) = v.app.store.similar_albums.view(song).ready() else { return };
-    let n = widgets::columns(ui.available_width());
+    let n = one_row(ui);
     let cards: Vec<_> =
         found.iter().filter(|a| a.uri != *album).take(n).map(super::artist::discography::card).collect();
     if cards.is_empty() {

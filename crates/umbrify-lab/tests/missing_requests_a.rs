@@ -575,6 +575,22 @@ fn an_album_shows_albums_like_it() {
     assert!(lab.requests().iter().any(|q| matches!(q, umbrify_state::Query::SimilarAlbums(_))));
 }
 
+/// A last card alone in a second row looked forgotten.
+#[test]
+fn the_albums_below_an_album_stay_in_one_row() {
+    for width in [1000, 1280, 1440, 1600, 1920, 2560] {
+        let mut lab = Lab::new(&Setup { page: "/album/one".into(), width, height: 4000, ..Setup::default() }).unwrap();
+        lab.wait(500);
+        let all = lab.outcome().elements;
+        let similar = all.iter().find(|e| e.name == "similar-albums").expect("the heading").rect[1];
+        let mut rows: Vec<_> = all.iter().filter(|e| e.name == "card-image").map(|e| e.rect[1] as i32).collect();
+        rows.sort();
+        rows.dedup();
+        assert_eq!(rows.len(), 2, "{width}: {rows:?}");
+        assert!((rows[0] as f32) < similar && similar < rows[1] as f32, "{width}");
+    }
+}
+
 #[test]
 fn the_create_menu_copies_a_link_to_a_blend() {
     let mut lab = page("/");
