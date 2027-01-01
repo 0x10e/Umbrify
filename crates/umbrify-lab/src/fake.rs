@@ -1374,7 +1374,7 @@ pub(crate) fn answer_with_library(query: &Query, count: usize) -> Answer {
                 .collect();
             Answer::ShowEpisodes(page(items, *at, indices.len()))
         }
-        Query::Show(uri, _) if matches!(uri.id(), "book" | "gaps" | "locked" | "capped" | "coming") => Answer::Show(Box::new(Show {
+        Query::Show(uri, _) if matches!(uri.id(), "book" | "gaps" | "locked" | "capped" | "unpaid" | "coming") => Answer::Show(Box::new(Show {
             uri: Uri::audiobook(uri.id()),
             media_type: "AUDIOBOOK".into(),
             ..Default::default()
@@ -1452,6 +1452,8 @@ pub(crate) fn answer_with_library(query: &Query, count: usize) -> Answer {
                 .map(|i| {
                     let mut chapter = episode(Uri::episode(&id((uri.as_str(), i))), i);
                     chapter.is_chapter = true;
+                    chapter.locked = uri.id() == "unpaid";
+                    chapter.playable &= !chapter.locked;
                     chapter.show_uri = Some(uri.clone());
                     chapter.release_date = None;
                     chapter.is_video = false;

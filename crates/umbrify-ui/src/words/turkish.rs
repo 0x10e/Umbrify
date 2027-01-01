@@ -1898,6 +1898,7 @@ pub(super) const WORDS: &[(&str, &str)] = &[
     ("Time the lines", "Satırları eşitle"),
     ("Tap or press Space when the bright line begins.", "Parlak satır başlayınca düğmeye ya da boşluk tuşuna bas."),
     ("You timed these lines.", "Bu satırları sen eşitledin."),
+    ("This audiobook has to be bought first. Once you own it, you can listen to it here.", "Bu sesli kitabın önce satın alınması gerekiyor. Satın aldığında burada dinleyebilirsin."),
     ("Liquid Glass", "Sıvı Cam"),
     ("Mirrored", "Aynalı"),
     ("Deck", "Güverte"),

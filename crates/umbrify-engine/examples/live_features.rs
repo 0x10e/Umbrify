@@ -1,5 +1,5 @@
 //! Tries what only the real service can answer: episodes, chapters and a Jam. Needs a sign-in of its own in
-//! `UMBRIFY_LAB_ROOT`: `live_features login` waits for it, then `live_features spoken` and `live_features jam`. Prints
+//! `UMBRIFY_LAB_ROOT`: `live_features login` waits for it, then `live_features spoken`, `live_features play` and `live_features jam`. Prints
 //! which fields an answer has and never what stands in them. The Jam it starts is ended again.
 
 use serde_json::Value;
@@ -30,6 +30,18 @@ fn shape(v: &Value, deep: usize) -> String {
     }
 }
 
+/// Every "playability" in the order in which they stand there. They hold a flag and a fixed word.
+fn reasons(v: &Value, out: &mut Vec<String>) {
+    match v {
+        Value::Object(o) => o.iter().for_each(|(k, v)| match k.as_str() {
+            "playability" | "restrictions" | "contentAccess" | "accessInfo" => out.push(format!("{k} {v}")),
+            _ => reasons(v, out),
+        }),
+        Value::Array(a) => a.iter().for_each(|v| reasons(v, out)),
+        _ => {}
+    }
+}
+
 /// Tells what the answers about a Jam look like.
 struct Told(LiveTransport);
 
@@ -41,7 +53,16 @@ impl Transport for Told {
             request.url.split('?').next().unwrap_or_default().split("/social-connect/").nth(1).map(|path| {
                 path.split('/').map(|p| if p.len() > 16 { "<id>" } else { p }).collect::<Vec<_>>().join("/")
             });
+        let book = request.body.as_ref().is_some_and(|b| String::from_utf8_lossy(b).contains("queryBookChapters"));
         let answer = self.0.send(request).await;
+        if let Some(v) =
+            answer.as_ref().ok().filter(|_| book).and_then(|a| serde_json::from_slice::<Value>(&a.body).ok())
+        {
+            let mut found = Vec::new();
+            reasons(&v, &mut found);
+            found.dedup();
+            println!("  why chapters can be played or not: {}", found.join(", "));
+        }
         if jam {
             match &answer {
                 Ok(a) => {
@@ -56,6 +77,7 @@ impl Transport for Told {
 }
 
 async fn spoken(client: &SpotifyClient) -> Result<(), ApiError> {
+    println!("Jam for this account: {:?}", client.account_settings().await.map(|s| s.jam));
     for (words, tab) in
         [("podcast", SearchTab::Episodes), ("video podcast", SearchTab::Episodes), ("haber", SearchTab::Episodes)]
     {
@@ -89,23 +111,72 @@ async fn spoken(client: &SpotifyClient) -> Result<(), ApiError> {
     Ok(())
 }
 
-async fn jam(session: SessionManager, client: SpotifyClient, root: PathBuf) {
-    let id = umbrify_engine::connect::publish::device_id(&root.join("jam"));
-    let setup = umbrify_engine::Setup {
+fn setup(
+    session: SessionManager,
+    client: SpotifyClient,
+    root: &std::path::Path,
+    connects: bool,
+) -> umbrify_engine::Setup {
+    umbrify_engine::Setup {
         session,
-        client: client.clone(),
+        client,
         tokio: tokio::runtime::Handle::current(),
         username: None,
         data_dir: root.join("data"),
         cache_dir: root.join("cache"),
         cache_bytes: 64 << 20,
         volume: 0.5,
-        device_dir: Some(root.join("jam")),
-        private_session: false,
+        device_dir: connects.then(|| root.join("jam")),
+        private_session: !connects,
         share_activity: false,
         local_files: Arc::new(()),
-    };
-    let engine = umbrify_engine::start(setup, |_| {}).expect("engine");
+    }
+}
+
+/// Plays an episode and a video episode for some seconds each, without sound.
+async fn play(session: SessionManager, client: SpotifyClient, root: PathBuf) {
+    let first = PageCursor::first(8);
+    let found =
+        client.search("video podcast", SearchTab::Episodes, first.clone()).await.expect("episodes").episodes.items;
+    let mut things = Vec::new();
+    for card in &found {
+        let what = match client.episode(&card.uri).await {
+            Ok(e) if e.is_video => "video episode",
+            Ok(_) => "episode",
+            Err(_) => continue,
+        };
+        if things.iter().all(|(w, _)| *w != what) {
+            things.push((what, card.uri.clone()));
+        }
+    }
+    let (to, news) = std::sync::mpsc::channel();
+    let engine =
+        umbrify_engine::start(setup(session, client, &root, false), move |e| drop(to.send(e))).expect("engine");
+    tokio::time::sleep(Duration::from_secs(2)).await;
+    for (what, uri) in things {
+        let items = Arc::from([uri.clone()]);
+        engine.command(umbrify_state::player::Command::PlayItems { context: None, items, start: 0 });
+        let (mut plays, mut lasts, mut loudest, mut failed) = (false, 0, 0.0f32, false);
+        for _ in 0..80 {
+            tokio::time::sleep(Duration::from_millis(100)).await;
+            for event in news.try_iter() {
+                match event {
+                    umbrify_state::Event::Player(r) if r.playing.as_ref().is_some_and(|p| *p.item.uri() == uri) => {
+                        (plays, lasts) = (r.is_playing, r.duration_ms);
+                    }
+                    umbrify_state::Event::PlayerFailed => failed = true,
+                    _ => {}
+                }
+            }
+            loudest = loudest.max(engine.loudness());
+        }
+        println!("{what}: plays {plays}, lasts {lasts} ms, loudest {loudest}, failed {failed}");
+    }
+}
+
+async fn jam(session: SessionManager, client: SpotifyClient, root: PathBuf) {
+    let id = umbrify_engine::connect::publish::device_id(&root.join("jam"));
+    let engine = umbrify_engine::start(setup(session, client.clone(), &root, true), |_| {}).expect("engine");
     tokio::time::sleep(Duration::from_secs(4)).await;
     println!("status: {:?}", client.jam(&Request::Status(id.as_str().into())).await.map(|_| "read"));
     let started = client.jam(&Request::Start(id.as_str().into())).await;
@@ -140,7 +211,8 @@ async fn main() {
     let client = SpotifyClient::new(Arc::new(Told(transport)));
     match &*task {
         "spoken" => println!("{:?}", spoken(&client).await),
+        "play" => play(session, client, root).await,
         "jam" => jam(session, client, root).await,
-        _ => panic!("login, spoken or jam"),
+        _ => panic!("login, spoken, play or jam"),
     }
 }

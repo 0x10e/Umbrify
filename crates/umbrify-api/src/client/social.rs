@@ -244,7 +244,9 @@ fn broadcast(v: &Value, device: &str) -> Broadcast {
             && s["broadcast_status"] == "BROADCAST_ON"
             && s["visibility"]["persistentSurface"] != false
         {
-            if let Some(token) = s["link_token"].as_str().and_then(Token::new) {
+            // `{"token": ..}` in the answer to a request.
+            let link = &s["link_token"];
+            if let Some(token) = link["token"].as_str().or_else(|| link.as_str()).and_then(Token::new) {
                 let name = text(s, "device_name");
                 if !name.is_empty() {
                     nearby.push(Nearby { device: id, name, token, speaker: s["device_type"] == "SPEAKER" });

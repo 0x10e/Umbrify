@@ -10,6 +10,11 @@ What umbrify changed in the code that it started from. `NOTICE.md` names that co
 - *Time the lines* in the lower corner of lyrics without times: tap or press Space when a line begins, and the lyrics follow
   the song from then on. The times stay on this computer.
 
+### Fixed
+
+- Audiobooks that have to be bought show a lock and say so. Before, their play button did nothing.
+- Jams of people nearby are found again. The service sends their invitation in another form than before.
+
 ## 2027-01-01
 
 ### Changed

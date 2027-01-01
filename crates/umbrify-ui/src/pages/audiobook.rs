@@ -21,7 +21,8 @@ pub fn draw(ui: &mut Ui, v: &mut View, uri: &Uri) {
             to_come(ui, v, uri, book, coming);
             return;
         }
-        let unlocked = book.playable && data.is_some_and(|s| !s.capped);
+        let unpaid = list.rows.loaded().next().is_some() && list.rows.loaded().all(|(_, e)| e.locked);
+        let unlocked = book.playable && !unpaid && data.is_some_and(|s| !s.capped);
         let in_book = v.app.player.context.as_ref().is_some_and(|c| c.uri == book.uri)
             && !data.and_then(|s| s.sample.as_ref()).is_some_and(|e| show::active(v, e));
         let playing = in_book && v.app.player.is_playing.get();
@@ -96,7 +97,15 @@ pub fn draw(ui: &mut Ui, v: &mut View, uri: &Uri) {
                     }
                 },
                 |ui, v| {
-                    if let Some(text) = data.and_then(|s| s.signifier.as_ref()) {
+                    if unpaid {
+                        let text =
+                            t("This audiobook has to be bought first. Once you own it, you can listen to it here.");
+                        let text = v.wrapped(ui, text, Text::SmallBold, ui.available_width(), 3);
+                        let at = ui.next_pos();
+                        ui.painter().text(at, &text, DARK.text);
+                        v.mark(ui, "book-unpaid", Rect::from_min_size(at, text.size));
+                        ui.space(text.size.y + 16.0);
+                    } else if let Some(text) = data.and_then(|s| s.signifier.as_ref()) {
                         v.write(ui, ui.next_pos(), text, Text::SmallBold, DARK.text);
                         ui.space(32.0);
                     }
@@ -264,7 +273,7 @@ fn chapters(ui: &mut Ui, v: &mut View, uri: &Uri, rows: &Rows<Episode>, unlocked
             let ink = if told.done || told.progress(e.duration_ms) { DARK.subdued } else { DARK.text };
             widgets::length_line(ui, v, inner.min + vec2(0.0, 30.0), inner.max.x, e.duration_ms, &told, ink);
             let center = vec2(buttons.max.x - 16.0, buttons.center().y);
-            if !unlocked {
+            if !unlocked || e.locked {
                 widgets::locked_button(ui, v, "chapter-locked", center, 32.0, false);
                 return;
             }

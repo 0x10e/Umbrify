@@ -1875,7 +1875,9 @@ pub fn parse_episode_node(data: &Value) -> Option<Episode> {
         playable: data.pointer("/playability/playable").and_then(Value::as_bool).unwrap_or(true),
         is_video,
         is_chapter: typename == "Chapter",
-        locked: data["isLocked"].as_bool().unwrap_or(false),
+        // The book itself may say that it can be played when its chapters have to be paid.
+        locked: data["isLocked"].as_bool().unwrap_or(false)
+            || typename == "Chapter" && data["playability"]["reason"] == "PAYMENT_REQUIRED",
         played_ms: data.pointer("/playedState/playPositionMilliseconds").and_then(parse_u64_loose).unwrap_or(0),
         finished: data.pointer("/playedState/state").and_then(Value::as_str) == Some("COMPLETED"),
         transcript_url,
