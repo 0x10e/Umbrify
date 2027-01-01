@@ -20,6 +20,7 @@ What umbrify changed in the code that it started from. `NOTICE.md` names that co
 - Audiobooks that have to be bought show a lock and say so. Before, their play button did nothing.
 - Jams of people nearby are found again. The service sends their invitation in another form than before.
 - *More by* on the page of an album stays in one row. Before, a last card could stand alone in a second one.
+- Linux: two tests of the player no longer fail because of a token that a test before them left behind.
 
 ## 2027-01-01
 
