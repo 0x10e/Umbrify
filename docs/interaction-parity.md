@@ -38,7 +38,7 @@ Three facts apply to many rows and are not repeated in each:
 | Search field and suggestions | 28 | 0 | 0 | 0 | 0 |
 | History, focus and scrolling | 6 | 3 | 1 | 0 | 0 |
 | Panel borders | 7 | 0 | 0 | 0 | 0 |
-| Library | 35 | 14 | 2 | 1 | 0 |
+| Library | 35 | 14 | 3 | 0 | 0 |
 | Player bar | 63 | 0 | 0 | 0 | 2 |
 | Now Playing View | 37 | 0 | 2 | 0 | 3 |
 | Queue and Recently played | 28 | 0 | 0 | 0 | 3 |
@@ -46,9 +46,9 @@ Three facts apply to many rows and are not repeated in each:
 | Listening activity | 10 | 0 | 0 | 0 | 1 |
 | Jam | 6 | 0 | 0 | 0 | 0 |
 | Track rows | 38 | 7 | 0 | 0 | 2 |
-| Playlist and Liked Songs | 37 | 1 | 2 | 1 | 0 |
-| Album | 16 | 0 | 1 | 1 | 0 |
-| Artist | 25 | 0 | 1 | 0 | 1 |
+| Playlist and Liked Songs | 38 | 1 | 1 | 1 | 0 |
+| Album | 17 | 0 | 0 | 1 | 0 |
+| Artist | 26 | 0 | 0 | 0 | 1 |
 | Address of a song | 3 | 0 | 0 | 0 | 0 |
 | Show, episode, audiobook, author | 25 | 0 | 2 | 0 | 0 |
 | Home and cards | 21 | 0 | 2 | 0 | 0 |
@@ -64,7 +64,7 @@ Three facts apply to many rows and are not repeated in each:
 | Middle button scrolling | 6 | 0 | 0 | 0 | 2 |
 | Window, tray and taskbar | 10 | 1 | 1 | 0 | 1 |
 | Sign-in | 0 | 0 | 2 | 0 | 0 |
-| **All 629 rows** | 561 | 26 | 23 | 3 | 16 |
+| **All 629 rows** | 564 | 26 | 21 | 2 | 16 |
 
 ## Navigation bar
 
