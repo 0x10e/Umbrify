@@ -23,7 +23,7 @@ umbrify is a modified version of gravify
 (https://github.com/LoreanXavier/gravify) 0.9.1. gravify's own code is Copyright
 (c) 2026 LoreanXavier and licensed under the GNU General Public License, version
 3 or later (LICENSE). The changes that make it umbrify are Copyright (c) 2027
-0x10e, under the same license and with the same additional permission as below.
+oxeldev, under the same license and with the same additional permission as below.
 They began on 1 January 2027 and are listed in CHANGELOG.md. LoreanXavier has no
 part in umbrify and does not answer for it. The code below keeps its own
 licenses.
@@ -354,9 +354,9 @@ docs/independence.md.
 - rustc-hash 1.1.0: Apache-2.0/MIT
 - rustc-hash 2.1.5: Apache-2.0 OR MIT
 - rustfft 6.4.1: MIT OR Apache-2.0
-- rustify-audio 0.11.0: MIT
-- rustify-core 0.11.0: MIT
-- rustify-player 0.11.0: MIT
+- rustify-audio 0.11.1: MIT
+- rustify-core 0.11.1: MIT
+- rustify-player 0.11.1: MIT
 - rustix 0.38.44 (Linux): Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
 - rustix 1.1.7 (Linux, macOS): Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
 - rustls-pki-types 1.16.0: MIT OR Apache-2.0

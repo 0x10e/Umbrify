@@ -138,7 +138,7 @@ impl Target {
         let exe = self.exe().display().to_string();
         key.set_string("DisplayName", "umbrify")?;
         key.set_string("DisplayVersion", version)?;
-        key.set_string("Publisher", "0x10e")?;
+        key.set_string("Publisher", "Oxel")?;
         key.set_string("DisplayIcon", &exe)?;
         key.set_string("InstallLocation", self.program.display().to_string())?;
         key.set_string("UninstallString", format!("\"{exe}\" --uninstall"))?;

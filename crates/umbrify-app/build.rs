@@ -78,7 +78,7 @@ fn version_info(version: &str) -> Vec<u8> {
     let fixed = [0xfeef04bd, 0x10000, high, low, high, low, 0x3f, early, 0x40004, 1, 0, 0, 0u32];
     let fixed: Vec<u8> = fixed.into_iter().flat_map(u32::to_le_bytes).collect();
     let strings: Vec<_> = [
-        ("CompanyName", "0x10e"),
+        ("CompanyName", "Oxel"),
         ("FileDescription", "umbrify"),
         ("FileVersion", version),
         ("InternalName", "umbrify"),

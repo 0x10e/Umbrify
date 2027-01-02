@@ -2,11 +2,15 @@
 
 What umbrify changed in the code that it started from. `NOTICE.md` names that code and its license.
 
-## 0.11.1
+## 0.11.1, 2027-01-02
 
 ### Fixed
 
 - Updates are looked up by the number of the repository at GitHub, so they keep arriving when its owner takes another name. Older versions would not accept them any more.
+
+### Changed
+
+- Windows names Oxel as the publisher, the new name of 0x10e.
 
 ## 0.11.0, 2027-01-01
 
