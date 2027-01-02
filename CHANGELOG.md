@@ -2,6 +2,12 @@
 
 What umbrify changed in the code that it started from. `NOTICE.md` names that code and its license.
 
+## 0.11.1
+
+### Fixed
+
+- Updates are looked up by the number of the repository at GitHub, so they keep arriving when its owner takes another name. Older versions would not accept them any more.
+
 ## 0.11.0, 2027-01-01
 
 ### Added

@@ -6,8 +6,11 @@ use crate::version::{Channel, Version};
 use reqwest::Url;
 use serde::{Deserialize, Serialize};
 
-const API: &str = "https://api.github.com/repos/0x10e/Umbrify/releases/";
-const FILES: &str = "https://github.com/0x10e/Umbrify/releases/";
+/// GitHub's number of the repository. It stays the same when the owner takes another name, and nobody else can get it.
+const API: &str = "https://api.github.com/repositories/1520544182/releases/";
+/// The owner stands between these two. `API` already says whose files they are, so it may have any name.
+const SITE: &str = "https://github.com/";
+const FILES: &str = "/Umbrify/releases/";
 /// Notes and a list of files take some kilobytes.
 pub(crate) const LONGEST_ANSWER: usize = 1 << 20;
 
@@ -50,7 +53,15 @@ impl Source {
     /// Whether something in a release may be fetched or opened.
     fn has(&self, address: &str) -> bool {
         // Read as an address first: `..` and other ways out are gone then.
-        Url::parse(address).is_ok_and(|url| url.as_str().starts_with(&self.files) && url.username().is_empty())
+        Url::parse(address).is_ok_and(|url| {
+            let ours = if self.local {
+                url.as_str().starts_with(&self.files)
+            } else {
+                let path = url.as_str().strip_prefix(SITE).and_then(|rest| Some(rest.split_at(rest.find('/')?)));
+                path.is_some_and(|(owner, path)| !owner.is_empty() && path.starts_with(&self.files))
+            };
+            ours && url.username().is_empty()
+        })
     }
 
     pub fn may_redirect(&self, to: &Url) -> bool {
@@ -146,18 +157,19 @@ impl Release {
 mod tests {
     use super::*;
 
+    const OURS: &str = "https://github.com/0x10e/Umbrify/releases/";
     const ABC: &str = "sha256:ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
 
     fn answer(change: impl Fn(&mut serde_json::Value)) -> Vec<u8> {
         let mut answer = serde_json::json!({
-            "tag_name": "v0.3.0", "name": "umbrify 0.3.0", "html_url": format!("{FILES}tag/v0.3.0"),
+            "tag_name": "v0.3.0", "name": "umbrify 0.3.0", "html_url": format!("{OURS}tag/v0.3.0"),
             "draft": false, "prerelease": false,
             "assets": [
                 {"name": "umbrify-setup.exe", "browser_download_url": "x", "size": 1, "digest": null},
                 {"name": "umbrify-portable.zip", "size": 3, "digest": ABC,
-                 "browser_download_url": format!("{FILES}download/v0.3.0/umbrify-portable.zip")},
+                 "browser_download_url": format!("{OURS}download/v0.3.0/umbrify-portable.zip")},
                 {"name": "feed.json", "size": 2, "digest": ABC,
-                 "browser_download_url": format!("{FILES}download/v0.3.0/feed.json")},
+                 "browser_download_url": format!("{OURS}download/v0.3.0/feed.json")},
             ]
         });
         change(&mut answer);
@@ -178,6 +190,24 @@ mod tests {
     }
 
     #[test]
+    fn the_owner_may_change_the_name() {
+        let renamed = String::from_utf8(answer(|_| {})).unwrap().replace("/0x10e/", "/new-name/");
+        let release = read(renamed.as_bytes(), Channel::Stable).unwrap();
+        assert!(release.file.is_some() && release.feed.is_some());
+        let source = Source::default();
+        for bad in [
+            "https://github.com//Umbrify/releases/a",
+            "https://github.com/a/Other/releases/a",
+            "https://github.com/Umbrify/releases/a",
+            "https://github.com/a/Umbrify/releases/../../../b",
+            "https://x@github.com/a/Umbrify/releases/a",
+            "https://github.com.example.com/a/Umbrify/releases/a",
+        ] {
+            assert!(!source.has(bad), "{bad}");
+        }
+    }
+
+    #[test]
     fn files_that_cannot_be_checked_or_lie_elsewhere_are_not_used() {
         type Change = fn(&mut serde_json::Value);
         let bad: [Change; 6] = [
@@ -185,8 +215,8 @@ mod tests {
             |a| a["assets"][1]["digest"] = "md5:abc".into(),
             |a| a["assets"][1]["size"] = (LARGEST + 1).into(),
             |a| a["assets"][1]["browser_download_url"] = "https://example.com/a.zip".into(),
-            |a| a["assets"][1]["browser_download_url"] = format!("{FILES}../../../other/a.zip").into(),
-            |a| a["assets"][1]["browser_download_url"] = FILES.replace("https", "http").into(),
+            |a| a["assets"][1]["browser_download_url"] = format!("{OURS}../../../other/a.zip").into(),
+            |a| a["assets"][1]["browser_download_url"] = OURS.replace("https", "http").into(),
         ];
         for change in bad {
             assert_eq!(read(&answer(change), Channel::Stable).unwrap().file, None);
@@ -242,7 +272,7 @@ mod tests {
             assert!(!may(bad), "{bad}");
         }
         for channel in [Channel::Stable, Channel::Nightly] {
-            assert!(source.feed(channel).starts_with("https://api.github.com/repos/0x10e/Umbrify/"));
+            assert!(source.feed(channel).starts_with("https://api.github.com/repositories/"));
         }
         for bad in ["http://example.com/", "https://127.0.0.1/", "http://127.0.0.1/a"] {
             assert!(Source::local(bad).is_none(), "{bad}");
