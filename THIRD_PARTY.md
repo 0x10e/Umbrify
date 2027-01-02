@@ -23,9 +23,9 @@ umbrify is a modified version of gravify
 (https://github.com/LoreanXavier/gravify) 0.9.1. gravify's own code is Copyright
 (c) 2026 LoreanXavier and licensed under the GNU General Public License, version
 3 or later (LICENSE). The changes that make it umbrify are Copyright (c) 2027
-OxelDev, under the same license and with the same additional permission as below.
-They began on 1 January 2027 and are listed in CHANGELOG.md. LoreanXavier has no
-part in umbrify and does not answer for it. The code below keeps its own
+OxelDev, under the same license and with the same additional permission as
+below. They began on 1 January 2027 and are listed in CHANGELOG.md. LoreanXavier
+has no part in umbrify and does not answer for it. The code below keeps its own
 licenses.
 
 - Path · Origin · License
@@ -10748,7 +10748,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-## rustify-audio 0.11.0; rustify-core 0.11.0; rustify-player 0.11.0
+## rustify-audio 0.11.1; rustify-core 0.11.1; rustify-player 0.11.1
 
 ~~~~~~
 MIT License
@@ -10774,7 +10774,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-## rustify-core 0.11.0, src/playplay/data; PlayPlay module, data from SpotiRip-Lossless
+## rustify-core 0.11.1, src/playplay/data; PlayPlay module, data from SpotiRip-Lossless
 
 ~~~~~~
 # PlayPlay clean-room resources
