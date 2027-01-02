@@ -88,11 +88,11 @@ try {
         if ('Windows' -in $on) { '- **Windows:** `umbrify-setup.exe` installs umbrify for your user. `umbrify-portable.zip` keeps its settings, cache and sign-in in its own folder. The sign-in only works for the same Windows user on the same PC.' }
         if ('Linux' -in $on) { '- **Linux:** the `.AppImage`, or the `.tar.gz` with `install.sh`.' }
         if ('macOS' -in $on) { '- **macOS:** the `.dmg`. It is not signed by Apple, and you download new versions yourself.' }
-        if ($later) { "- **$($later):** the downloads are coming. Until then you are welcome to [build umbrify there yourself](https://github.com/0x10e/Umbrify#build-it-yourself)." }
+        if ($later) { "- **$($later):** the downloads are coming. Until then you are welcome to [build umbrify there yourself](https://github.com/OxelDev/Umbrify#build-it-yourself)." }
         ''
         if ($updates) { "umbrify updates itself$($updates.Count -lt $on.Count ? " on $($updates -join ' and ')" : '')."; '' }
         '## Something is wrong?', '',
-        "Open an [issue](https://github.com/0x10e/Umbrify/issues/new) and say which version you use$($on.Count -gt 1 ? ', which system,' : '') and what you did. In the settings, under umbrify, `"Copy log`" gives you what to paste with it. After a crash also add the end of ``crash.txt``: it is in $(@(
+        "Open an [issue](https://github.com/OxelDev/Umbrify/issues/new) and say which version you use$($on.Count -gt 1 ? ', which system,' : '') and what you did. In the settings, under umbrify, `"Copy log`" gives you what to paste with it. After a crash also add the end of ``crash.txt``: it is in $(@(
             if ('Windows' -in $on) { '`%LOCALAPPDATA%\Programs\umbrify\data\cache`' + ($on.Count -gt 1 ? ' on Windows' : '') }
             if ('macOS' -in $on) { '`~/Library/Caches/umbrify`' + ($on.Count -gt 1 ? ' on macOS' : '') }
             if ('Linux' -in $on) { '`~/.cache/umbrify`' + ($on.Count -gt 1 ? ' on Linux' : '') }

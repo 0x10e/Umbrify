@@ -25,7 +25,7 @@ fn page(command: Desktop) -> Option<&'static str> {
         Desktop::Help => "https://support.spotify.com/",
         Desktop::Community => "https://community.spotify.com/",
         Desktop::Account => "https://www.spotify.com/account/overview/",
-        Desktop::ReportIssue => "https://github.com/0x10e/Umbrify/issues/new",
+        Desktop::ReportIssue => "https://github.com/OxelDev/Umbrify/issues/new",
         _ => return None,
     })
 }

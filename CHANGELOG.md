@@ -6,11 +6,11 @@ What umbrify changed in the code that it started from. `NOTICE.md` names that co
 
 ### Fixed
 
-- Updates are looked up by the number of the repository at GitHub, so they keep arriving when its owner takes another name. Older versions would not accept them any more.
+- Updates are found again. The GitHub account is called OxelDev now, and they are looked up by the number of the repository, which stays the same when a name changes. Older versions do not accept files from the new name.
 
 ### Changed
 
-- Windows names Oxel as the publisher, the new name of 0x10e.
+- Windows names Oxel as the publisher.
 
 ## 0.11.0, 2027-01-01
 

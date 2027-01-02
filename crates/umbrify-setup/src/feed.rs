@@ -157,7 +157,7 @@ impl Release {
 mod tests {
     use super::*;
 
-    const OURS: &str = "https://github.com/0x10e/Umbrify/releases/";
+    const OURS: &str = "https://github.com/OxelDev/Umbrify/releases/";
     const ABC: &str = "sha256:ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
 
     fn answer(change: impl Fn(&mut serde_json::Value)) -> Vec<u8> {
@@ -191,7 +191,7 @@ mod tests {
 
     #[test]
     fn the_owner_may_change_the_name() {
-        let renamed = String::from_utf8(answer(|_| {})).unwrap().replace("/0x10e/", "/new-name/");
+        let renamed = String::from_utf8(answer(|_| {})).unwrap().replace("/OxelDev/", "/new-name/");
         let release = read(renamed.as_bytes(), Channel::Stable).unwrap();
         assert!(release.file.is_some() && release.feed.is_some());
         let source = Source::default();

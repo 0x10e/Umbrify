@@ -111,7 +111,7 @@ names it and has the words of its licenses. The program shows the same under Hel
 
 Where a package offers a choice of licenses, umbrify takes one that goes together with the GPL. The sources of a package \
 are at https://crates.io/crates/NAME/VERSION, those of umbrify, also with the parts that were changed, at \
-https://github.com/0x10e/Umbrify. https://github.com/AppImage/type2-runtime/tree/",
+https://github.com/OxelDev/Umbrify. https://github.com/AppImage/type2-runtime/tree/",
     runtime!(),
     " \
 names the sources of the AppImage runtime and of what is in it.

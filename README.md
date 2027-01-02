@@ -98,11 +98,11 @@ That is all that is known so far. Files on your PC play without Premium in any c
 When an advertisement plays on your phone or in the Spotify app, umbrify shows it as one. It does not skip or mute any.
 
 If something does not work with your free account, please
-[report it](https://github.com/0x10e/Umbrify/issues/new/choose).
+[report it](https://github.com/OxelDev/Umbrify/issues/new/choose).
 
 ## Install
 
-The downloads for Windows, Linux and macOS are on the [releases page](https://github.com/0x10e/Umbrify/releases).
+The downloads for Windows, Linux and macOS are on the [releases page](https://github.com/OxelDev/Umbrify/releases).
 At the first start you sign in with your Spotify account in the browser.
 
 ### Windows
@@ -213,7 +213,7 @@ Efficient.
 
 ## Something is wrong?
 
-Open an [issue](https://github.com/0x10e/Umbrify/issues/new/choose). The form says what is needed. Never attach
+Open an [issue](https://github.com/OxelDev/Umbrify/issues/new/choose). The form says what is needed. Never attach
 `session.json`: it holds your sign-in.
 
 ## Build it yourself
@@ -224,7 +224,7 @@ You need git, a C compiler and Rust 1.98 or newer, best from [rustup.rs](https:/
 below for each system: install that first. Then get the source, and run the other commands in its folder:
 
 ```text
-git clone https://github.com/0x10e/Umbrify
+git clone https://github.com/OxelDev/Umbrify
 cd Umbrify
 ```
 

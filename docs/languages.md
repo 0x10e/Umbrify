@@ -29,7 +29,7 @@ The texts are in [`crates/umbrify-ui/src/words`](../crates/umbrify-ui/src/words)
 
 Each line has the English text, a tab and the translation. Change only what is after the tab, then open a pull request.
 You need nothing else installed for that: GitHub can edit the file in the browser. If you would rather not, open an
-[issue](https://github.com/0x10e/Umbrify/issues/new/choose) with the language, the wrong text and the right one.
+[issue](https://github.com/OxelDev/Umbrify/issues/new/choose) with the language, the wrong text and the right one.
 
 What the signs in a text mean:
 

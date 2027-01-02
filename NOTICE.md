@@ -4,7 +4,7 @@ umbrify is not affiliated with or endorsed by Spotify.
 
 umbrify is a modified version of [gravify](https://github.com/LoreanXavier/gravify) 0.9.1. gravify's own code is
 Copyright (c) 2026 LoreanXavier and licensed under the GNU General Public License, version 3 or later (`LICENSE`). The
-changes that make it umbrify are Copyright (c) 2027 oxeldev, under the same license and with the same additional permission
+changes that make it umbrify are Copyright (c) 2027 OxelDev, under the same license and with the same additional permission
 as below. They began on 1 January 2027 and are listed in `CHANGELOG.md`. LoreanXavier has no part in umbrify and does not
 answer for it. The code below keeps its own licenses.
 

@@ -42,8 +42,8 @@ Linux and macOS a release is only built and started, unless you run the tests th
 They are in `.github/rulesets`. Whoever owns the repository switches them on once:
 
 ```text
-gh api -X POST repos/0x10e/Umbrify/rulesets --input .github/rulesets/main.json
-gh api -X POST repos/0x10e/Umbrify/rulesets --input .github/rulesets/versions.json
+gh api -X POST repos/OxelDev/Umbrify/rulesets --input .github/rulesets/main.json
+gh api -X POST repos/OxelDev/Umbrify/rulesets --input .github/rulesets/versions.json
 ```
 
 GitHub offers them for public repositories, and for private ones with a paid plan.
